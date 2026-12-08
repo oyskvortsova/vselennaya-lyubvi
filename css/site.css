@@ -449,3 +449,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 /* фирменные акценты: шампань на тёмном */
 .hero h1 em,.lname small{color:#c5a47e}
 .btn.primary{box-shadow:0 8px 22px #54263833}
+/* ===== фирменный стиль с постера: бордо, шампань, айвори, шоколад ===== */
+:root{--gold:#c5a47e;--gold2:#9c7650;--rose:#7d3a50}
+.lname{font:600 19px/1 "Cormorant Garamond",serif;text-transform:uppercase;letter-spacing:.1em;color:#f5efe6}
+.lname small{font:italic 500 15.5px "Cormorant Garamond",serif;text-transform:none;letter-spacing:.03em;color:var(--gold);margin-top:5px}
+.ann{background:#302824;color:#e6cfa4;font-weight:600;letter-spacing:.02em}.ann a{color:#eedcb5}
+nav{background:#302824;border-bottom:1px solid #c5a47e33}
+.btn.primary{background:#542638;color:#f5efe6;box-shadow:0 8px 22px #54263833}
+nav .btn.primary,.hero .btn.primary,.quiz .btn.primary,.safety .btn.primary,.price .btn.primary,.final .btn.primary,.single .btn.primary,.phead .btn.primary,.qres .btn.primary{background:linear-gradient(135deg,#eedcb5,#c5a47e 55%,#a8835a);color:#2a1a1f;box-shadow:0 8px 24px #00000040}
+.hero .ghost,.quiz .ghost,.qres .ghost{border-color:#c5a47e;color:#f5efe6}
+.hero,.quiz,.phead{background:radial-gradient(110% 90% at 72% 30%,#542638,#302824 75%)}
+.safety,.price,.single,.vals{background:linear-gradient(160deg,#302824 0%,#3f1f2c 55%,#542638 100%)}
+.eyebrow,.chooset,.qk{color:var(--gold)}
+.kicker{color:var(--gold2)}
+.hero h1 em{color:var(--gold)}
+.choose a{border-color:#c5a47e40}.choose a:hover{background:#c5a47e1f}.choose .ar{color:var(--gold)}
+.trust span::before,.sfc li::before{color:var(--gold)}
+/* иконки — тонкие золотые в круге, как на постере */
+.bene svg,.values svg,.sfc svg,.fmt svg{color:var(--gold2)!important;border:1px solid #c5a47e;border-radius:50%;padding:9px;box-sizing:border-box}
+.sfc svg{color:var(--gold)!important;width:56px;height:56px}
+.bene svg{width:58px;height:58px}.values svg{width:40px;height:40px;padding:7px}
+.fmt{grid-template-columns:56px minmax(0,1fr)}.fmt svg{width:56px;height:56px}
+.fmt.hot svg{color:var(--gold)!important}
+.topic h3 svg{color:var(--gold2)!important}
+.ex .av{background:transparent;border:1px solid #c5a47e}.ex .av svg{color:var(--gold2)!important}
+.ex.lead-ex .av{background:#f5efe6}
+.vals svg{color:var(--gold)}
+/* звёзды вместо сердечек в списках */
+.safe svg{display:none}.safe li::before{content:"✦";color:var(--gold);font-size:18px;line-height:1.4}
+.topic li::before,.evc li::before{background:var(--gold)}
+.feat li::before,.ticker i{color:var(--gold)}
+.mani blockquote em,.body strong{color:var(--rose)}
+.v5g .n,.f16 figcaption span{color:var(--gold)}
+.evc .dt{background:#f5efe6;border:1px solid #c5a47e}
+.evc .tg{background:#302824e6;color:#eedcb5}
+.evc .val{color:#7a5a3a;background:#f5efe6;border:1px solid #e6d5bb}
+.steps li::before{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.card.top{background:#f5efe6;border-color:#c5a47e}
+.seats i b{background:linear-gradient(90deg,#c5a47e,#542638)}
+.qbar i{background:linear-gradient(90deg,#c5a47e,#eedcb5)}
+.qopts button[aria-pressed=true]{background:#c5a47e;border-color:#c5a47e;color:#2a1a1f}
+.ss-t[aria-pressed=true],.evf button[aria-pressed=true]{background:#302824;border-color:#302824;color:#eedcb5}
+.fphoto{background:radial-gradient(circle at 50% 35%,#542638,#302824 75%)}.fphoto .ini{color:var(--gold)}
+.sign{color:var(--gold2)}
+.mosaic figcaption{background:#302824d9;color:#eedcb5}
+footer{background:#302824}
+.lname{font-size:17px;letter-spacing:.08em}.lname small{font-size:14.5px}
+nav{gap:14px}.links{gap:11px;font-size:13.5px}
+@media(min-width:1001px) and (max-width:1250px){.links a[href$="#homes"],.links a[href$="#faq"]{display:none}}
