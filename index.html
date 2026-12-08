@@ -535,7 +535,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
 });
 /* ---------- анкета ---------- */
 // Адрес приёмника ответов (Google Apps Script). Пока пусто — ответы не отправляются.
-const FEEDBACK_URL='https://script.google.com/macros/s/AKfycbwmTwRVKFwNdXCSgwjL6YsX6gqHk-pdBDoQSR52idNafyW6nOYBOq0Vq_GHPR9f176Fbg/exec';
+const FEEDBACK_URL=''; // ждёт исправления: https://script.google.com/macros/s/AKfycbwmTwRVKFwNdXCSgwjL6YsX6gqHk-pdBDoQSR52idNafyW6nOYBOq0Vq_GHPR9f176Fbg/exec
 const fb=$('fb'),fbok=$('fbok');
 fb.addEventListener('submit',async e=>{e.preventDefault();
   const d=new FormData(fb),data={page:location.href};
