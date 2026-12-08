@@ -437,7 +437,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 /* 16 форматов */
 .f16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
 .f16 figure{margin:0;border-radius:14px;overflow:hidden;background:var(--sky);display:flex;flex-direction:column}
-.f16 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .8s}
+.f16 img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .8s}
 .f16 figure:hover img{transform:scale(1.05)}
 .f16 figcaption{background:var(--sky2);color:var(--star);font:500 19px/1.15 "Cormorant Garamond",serif;padding:10px 14px 12px;flex:1;position:relative;z-index:1}
 .f16 figcaption span{color:#c5a47e}
