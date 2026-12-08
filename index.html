@@ -38,7 +38,7 @@ a{color:inherit}
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--star);display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:600 24px "Cormorant Garamond",serif;text-decoration:none;margin-right:auto}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 /* hero */
@@ -135,13 +135,13 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .final p{font-size:19px;max-width:46ch;margin:0 auto 26px;text-shadow:0 1px 12px #000c}
 /* events */
 .events{display:grid;margin-top:24px;border-top:1px solid var(--line)}
-.ev{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:120px 96px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 .date{font:700 34px/1 "Cormorant Garamond",serif;white-space:nowrap}
 .date small{display:block;font:500 14px Manrope,sans-serif;color:var(--soft);margin-top:4px}
 .ev b{font-size:18px}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blush);white-space:nowrap}
 .note{font-size:13px;color:var(--soft);margin-top:12px}
-@media(max-width:600px){.ev{grid-template-columns:88px minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.date{font-size:28px}}
+@media(max-width:600px){.evimg{display:none}.ev{grid-template-columns:88px minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.date{font-size:28px}}
 /* pricing */
 .year s{opacity:.55;margin-right:4px}
 .price{background:var(--sky);color:var(--star)}
@@ -201,9 +201,43 @@ input[type=text],input[type=email],select{font:16px Manrope,sans-serif;min-heigh
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--sky);color:#e3c7cf;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+/* панель объявлений */
+.ann{background:var(--rose);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:8px 16px;line-height:1.4}
+.ann a{color:#fff}
+/* ценности под первым экраном */
+.vals{background:var(--sky);color:var(--star);border-top:1px solid #ffffff1f;padding:24px max(5vw,16px)}
+.vals ul{max-width:1240px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}
+.vals li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;line-height:1.35;color:#e9cdd5}
+.vals b{display:block;font:600 21px/1.1 "Cormorant Garamond",serif;color:var(--star);margin-bottom:2px}
+.vals svg{width:42px;height:42px;color:#f6b8c6}
+@media(max-width:900px){.vals ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.vals ul{grid-template-columns:minmax(0,1fr)}}
+/* бегущая строка */
+.ticker{overflow:hidden;background:var(--sky);color:var(--star);padding:16px 0}
+.ticker div{display:flex;width:max-content;animation:tick 45s linear infinite}
+.ticker span{font:italic 500 clamp(22px,2.4vw,28px) "Cormorant Garamond",serif;white-space:nowrap;padding:0 16px}
+.ticker i{color:var(--rose);font-style:normal;padding-left:32px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* фото-арки в карточках путей */
+.path .ph{position:relative;margin-bottom:30px}
+.path .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:220px 220px 18px 18px}
+.path .ph svg{position:absolute;left:18px;bottom:-24px;width:84px;height:52px;margin:0;background:var(--card);border-radius:999px;padding:3px 8px;box-shadow:0 6px 18px #2b0b1c33}
+/* мозаика «как это выглядит» */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,220px);gap:14px;margin-top:26px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:22px}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.mosaic figure:hover img{transform:scale(1.05)}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:#2b0b1cd9;color:#fff1e2;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px}
+.mosaic .w{grid-column:span 2}.mosaic .t{grid-row:span 2}
+@media(max-width:800px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* фото в расписании */
+.evimg{width:96px;height:72px;object-fit:cover;border-radius:14px;display:block}
+/* плавное появление при прокрутке */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
 .spin{transform-box:fill-box;transform-origin:center;animation:orbit 18s linear infinite}
 @keyframes orbit{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.spin,.ticker div{animation:none!important}.rv{opacity:1;transform:none;transition:none}.mosaic img{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -219,9 +253,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </defs>
 </svg>
 
+<div class="ann">Первое Со-Бытие — бесплатно · При оплате за год — 2 месяца в подарок · <a href="#join">Выбрать уровень</a></div>
 <nav>
   <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="4" fill="#fff1e2"/><circle cx="18" cy="13" r="3" fill="#e2405a"/><circle cx="13.5" cy="13" r="10" fill="none" stroke="#fff1e2" stroke-opacity=".5"/></svg>Вселенная</a>
-  <div class="links"><a href="#article">Статья</a><a href="#paths">Пути</a><a href="#single">Свободным сердцам</a><a href="#universe">Форматы</a><a href="#topics">Темы</a><a href="#events">Со-Бытия</a><a href="#join">Участие</a><a href="#faq">Вопросы</a><a href="#feedback">Ваше мнение</a></div>
+  <div class="links"><a href="#article">Статья</a><a href="#paths">Пути</a><a href="#single">Свободным сердцам</a><a href="#universe">Форматы</a><a href="#topics">Темы</a><a href="#life">Вживую</a><a href="#events">Со-Бытия</a><a href="#join">Участие</a><a href="#faq">Вопросы</a><a href="#feedback">Ваше мнение</a></div>
   <a class="btn primary" href="#form">Войти во Вселенную</a>
 </nav>
 
@@ -235,6 +270,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="where">Онлайн по всему миру · Дома в Москве, Санкт-Петербурге и Дубае</div>
   </div>
 </header>
+
+<section class="vals" aria-label="Почему Вселенная"><ul>
+  <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-7 18-15 21C16 40 9 32 9 22V11z" fill="none" stroke="currentColor" stroke-width="2.5"/><use href="#heart" x="17" y="17" width="14" height="13" fill="currentColor"/></svg><div><b>Безопасно</b>Проверенные анкеты и ведущий на каждой встрече</div></li>
+  <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="33" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 40c2-9 7-13 12-13s10 4 12 13M21 40c2-9 7-13 12-13s10 4 12 13" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><div><b>С профессионалами</b>Психологи, семейные терапевты, сексологи</div></li>
+  <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><b>Онлайн и вживую</b>По всему миру и в Домах Москвы, Петербурга, Дубая</div></li>
+  <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 19h32M16 6v8M32 6v8" stroke="currentColor" stroke-width="2.5"/><path d="M18 30l5 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><div><b>Без обязательств</b>Первая встреча бесплатно, отмена в любой момент</div></li>
+</ul></section>
 
 <section class="band mani"><div class="wrap">
   <svg class="heartsep" viewBox="0 0 120 28" aria-hidden="true"><path d="M0 14H44M76 14H120" stroke="var(--rose)" stroke-opacity=".5"/><use href="#heart" x="47" y="0" width="26" height="26" style="color:var(--rose)"/></svg>
@@ -283,11 +325,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <h2>Три пути — один для каждого</h2>
   <p class="lead">Вы приходите с тем, что есть сейчас. Путь меняется вместе с вами: встретили человека — переходите на путь глубины вдвоём.</p>
   <div class="paths">
-    <div class="path"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="30" cy="30" r="7" fill="var(--rose)"/><circle cx="70" cy="30" r="4" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="3 3"/><path d="M40 30h20" stroke="var(--rose)" stroke-dasharray="2 4"/></svg>
+    <div class="path"><div class="ph"><img src="img/p-single.jpg" alt="Улыбающаяся девушка с кудрявыми волосами" loading="lazy"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="30" cy="30" r="7" fill="var(--rose)"/><circle cx="70" cy="30" r="4" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="3 3"/><path d="M40 30h20" stroke="var(--rose)" stroke-dasharray="2 4"/></svg></div>
       <div class="who">Если вы одни</div><h3>Путь к встрече</h3><p>Внутренняя работа, чтобы быть готовым к любви, и живые знакомства с людьми, которым важны те же ценности. Без бесконечных анкет и свайпов.</p></div>
-    <div class="path"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="48" cy="30" r="22" fill="var(--card)" stroke="var(--rose)" stroke-width="2"/><path d="M48 8A22 22 0 0 1 48 52A11 11 0 0 1 48 30A11 11 0 0 0 48 8Z" fill="var(--rose)"/><use href="#heart" x="44.5" y="15.8" width="7" height="6.6" style="color:var(--rose)"/><use href="#heart" x="44.5" y="37.8" width="7" height="6.6" style="color:var(--card)"/></svg>
+    <div class="path"><div class="ph"><img src="img/p-pair.jpg" alt="Пара танцует на домашней кухне" loading="lazy"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="48" cy="30" r="22" fill="var(--card)" stroke="var(--rose)" stroke-width="2"/><path d="M48 8A22 22 0 0 1 48 52A11 11 0 0 1 48 30A11 11 0 0 0 48 8Z" fill="var(--rose)"/><use href="#heart" x="44.5" y="15.8" width="7" height="6.6" style="color:var(--rose)"/><use href="#heart" x="44.5" y="37.8" width="7" height="6.6" style="color:var(--card)"/></svg></div>
       <div class="who">Если вы в паре</div><h3>Путь глубины</h3><p>Уйти от быта и скуки, снова услышать друг друга, раскрыть полноту и красоту отношений — на практиках, вечерах и выездах вдвоём.</p></div>
-    <div class="path"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="26" cy="32" r="6" fill="var(--rose)"/><circle cx="70" cy="32" r="6" fill="var(--rose)"/><path d="M33 32C42 14 54 14 63 32" fill="none" stroke="var(--rose)" stroke-width="2"/><use href="#heart" x="41" y="4" width="14" height="13" style="color:var(--rose)"/></svg>
+    <div class="path"><div class="ph"><img src="img/p-return.jpg" alt="Пожилая пара идёт по дороге, обнявшись" loading="lazy"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="26" cy="32" r="6" fill="var(--rose)"/><circle cx="70" cy="32" r="6" fill="var(--rose)"/><path d="M33 32C42 14 54 14 63 32" fill="none" stroke="var(--rose)" stroke-width="2"/><use href="#heart" x="41" y="4" width="14" height="13" style="color:var(--rose)"/></svg></div>
       <div class="who">Если в паре трудно</div><h3>Путь возвращения</h3><p>Бережная программа для пар на грани развода: разобраться, что случилось, и снова увидеть ценность своей семьи. С психологом, без осуждения.</p></div>
   </div>
 </div></section>
@@ -328,6 +370,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="topics" id="topiclist"></div>
 </div></section>
 
+<section class="band" id="life"><div class="wrap">
+  <h2>Как это выглядит вживую</h2>
+  <p class="lead">Танцы, ужины, практики в кругу, семейные дни и вечера у костра. Любви учатся не за партой, а вместе.</p>
+  <div class="mosaic">
+    <figure class="w t"><img src="img/g-forest-dance.jpg" alt="Мужчина и женщина танцуют в солнечном лесу" loading="lazy"><figcaption>Медленные танцы</figcaption></figure>
+    <figure><img src="img/g-party.jpg" alt="Пара весело танцует на вечеринке" loading="lazy"><figcaption>Вечеринки</figcaption></figure>
+    <figure><img src="img/g-circle.jpg" alt="Группа людей сидит в кругу в светлом зале" loading="lazy"><figcaption>Орбиты и практики</figcaption></figure>
+    <figure class="w"><img src="img/g-family.jpg" alt="Семья с детьми гуляет по летнему полю" loading="lazy"><figcaption>Семейные дни</figcaption></figure>
+    <figure class="w"><img src="img/g-feast.jpg" alt="Друзья ужинают под гирляндами на открытом воздухе" loading="lazy"><figcaption>Ужины и вечера знакомств</figcaption></figure>
+    <figure><img src="img/g-seniors.jpg" alt="Пожилая пара улыбается, прижавшись друг к другу" loading="lazy"><figcaption>Любовь в любом возрасте</figcaption></figure>
+    <figure><img src="img/g-bonfire.jpg" alt="Люди сидят у костра в лесу ночью" loading="lazy"><figcaption>Выезды и кэмпы</figcaption></figure>
+  </div>
+  <p class="note">Фото-иллюстрации. На рабочем сайте здесь будут снимки с наших Со-Бытий.</p>
+</div></section>
+
 <section class="band uni" id="moments"><div class="wrap">
   <h2>Моменты, ради которых всё это</h2>
   <div class="moments">
@@ -339,6 +396,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <p class="note">На рабочем сайте сюда добавятся живые фотографии с наших Со-Бытий — пар, семей и вечеров знакомств.</p>
 </div></section>
 
+<div class="ticker" aria-hidden="true"><div><span>Вечера знакомств<i>✦</i></span><span>Медленные танцы<i>✦</i></span><span>Тантра для пар<i>✦</i></span><span>Мужские группы<i>✦</i></span><span>Женские группы<i>✦</i></span><span>Орбиты<i>✦</i></span><span>Ретриты у моря<i>✦</i></span><span>Семейные дни<i>✦</i></span><span>Игры о близости<i>✦</i></span><span>Кэмпы у костра<i>✦</i></span><span>Вечера знакомств<i>✦</i></span><span>Медленные танцы<i>✦</i></span><span>Тантра для пар<i>✦</i></span><span>Мужские группы<i>✦</i></span><span>Женские группы<i>✦</i></span><span>Орбиты<i>✦</i></span><span>Ретриты у моря<i>✦</i></span><span>Семейные дни<i>✦</i></span><span>Игры о близости<i>✦</i></span><span>Кэмпы у костра<i>✦</i></span></div></div>
 <section class="band" id="events"><div class="wrap">
   <h2>Ближайшие Со-Бытия</h2>
   <p class="lead">Встречи, где знакомятся, учатся, танцуют и просто бывают вместе. Участникам Млечного пути и Галактики они входят в подписку.</p>
@@ -495,14 +553,14 @@ $('topiclist').innerHTML=topics.map(([i,t,l])=>`<div class="topic"><h3>${ico(i)}
 
 /* ---------- Со-Бытия ---------- */
 const evs=[
- ['14','января','Вечер знакомств «Разговоры о главном»','Москва · для тех, кто один, 35–50','Знакомства'],
- ['17','января','Тантра для пар: осознанная близость','Санкт-Петербург · для пар','Практика'],
- ['22','января','Открытый эфир «Как пережить кризис и не потерять друг друга»','Онлайн · для всех, бесплатно','Эфир'],
- ['24','января','Вечер медленных танцев','Дубай · для одиноких и пар','Вечеринка'],
- ['28','января','Мужская группа «Опора»','Москва · для мужчин','Мужская орбита'],
- ['1','февраля','Семейный день: мастерская для родителей и детей','Москва · с детьми','Семья'],
- ['13–15','февраля','Кэмп выходного дня «Двойная звезда»','Ленинградская область · для пар','Выезд']];
-$('evlist').innerHTML=evs.map(e=>`<div class="ev"><div class="date">${e[0]}<small>${e[1]}</small></div><div><b>${e[2]}</b><div style="color:var(--soft);font-size:15px">${e[3]}</div></div><span class="tag">${e[4]}</span></div>`).join('');
+ ['14','января','Вечер знакомств «Разговоры о главном»','Москва · для тех, кто один, 35–50','Знакомства','g-dinner'],
+ ['17','января','Тантра для пар: осознанная близость','Санкт-Петербург · для пар','Практика','g-hug'],
+ ['22','января','Открытый эфир «Как пережить кризис и не потерять друг друга»','Онлайн · для всех, бесплатно','Эфир','g-seniors'],
+ ['24','января','Вечер медленных танцев','Дубай · для одиноких и пар','Вечеринка','g-party'],
+ ['28','января','Мужская группа «Опора»','Москва · для мужчин','Мужская орбита','g-circle'],
+ ['1','февраля','Семейный день: мастерская для родителей и детей','Москва · с детьми','Семья','g-family'],
+ ['13–15','февраля','Кэмп выходного дня «Двойная звезда»','Ленинградская область · для пар','Выезд','g-bonfire']];
+$('evlist').innerHTML=evs.map(e=>`<div class="ev"><div class="date">${e[0]}<small>${e[1]}</small></div><img class="evimg" src="img/${e[5]}.jpg" alt="" loading="lazy"><div><b>${e[2]}</b><div style="color:var(--soft);font-size:15px">${e[3]}</div></div><span class="tag">${e[4]}</span></div>`).join('');
 
 /* ---------- тарифы ---------- */
 const L=['Онлайн: лекции, курсы, закрытые эфиры, сообщество','Знакомства по проверенным анкетам и офлайн-вечера знакомств','До 2 офлайн-мероприятий в месяц на выбор: практики, игры, мастер-классы, вечеринки','Глубокая психологическая работа в женских или мужских обучающих группах, раскрытие потенциала пары','Выезд или кэмп раз в квартал, −30% на ретриты'];
@@ -526,6 +584,12 @@ const setMode=m=>{mode=m;bOne.setAttribute('aria-pressed',m==='one');bPair.setAt
 bOne.addEventListener('click',()=>setMode('one'));bPair.addEventListener('click',()=>setMode('pair'));
 kids.addEventListener('change',render);
 render();
+
+/* ---------- плавное появление блоков ---------- */
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.path,.fmt,.topic,.mosaic figure,.moment,.ev,.rit>div,.layer,.vals li').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+}
 
 /* ---------- форма ---------- */
 const ok=$('ok');
