@@ -37,9 +37,11 @@ a{color:inherit}
 .ghost{border-color:currentColor;background:transparent;color:inherit}
 .heartsep{display:block;width:120px;height:28px;margin:0 auto 18px}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--star);display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--star);display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:600 24px "Cormorant Garamond",serif;text-decoration:none;margin-right:auto}
-.links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.lname{display:flex;flex-direction:column;line-height:1}
+.lname small{font:italic 500 14px "Cormorant Garamond",serif;color:#f6b8c6;letter-spacing:.02em;margin-top:3px;white-space:nowrap}
+.links{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
 .links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 /* hero */
@@ -258,7 +260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <div class="ann">Первое Со-Бытие — бесплатно · При оплате за год — 2 месяца в подарок · <a href="#join">Выбрать уровень</a></div>
 <nav>
-  <a class="logo" href="#top"><svg width="34" height="34" viewBox="2 6 44 36" aria-hidden="true"><defs><clipPath id="lgtop"><rect width="48" height="22"/></clipPath></defs><g fill="none" stroke-width="3" stroke-linejoin="round"><path transform="translate(5 11) rotate(-14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#e2405a"/><path transform="translate(15 11) rotate(14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#2b0b1c" stroke-width="6"/><path transform="translate(15 11) rotate(14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#fff1e2"/><g clip-path="url(#lgtop)"><path transform="translate(5 11) rotate(-14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#2b0b1c" stroke-width="6"/><path transform="translate(5 11) rotate(-14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#e2405a"/></g></g></svg>Вселенная</a>
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="2 6 44 36" aria-hidden="true"><defs><clipPath id="lgtop"><rect width="48" height="22"/></clipPath></defs><g fill="none" stroke-width="3" stroke-linejoin="round"><path transform="translate(5 11) rotate(-14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#e2405a"/><path transform="translate(15 11) rotate(14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#2b0b1c" stroke-width="6"/><path transform="translate(15 11) rotate(14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#fff1e2"/><g clip-path="url(#lgtop)"><path transform="translate(5 11) rotate(-14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#2b0b1c" stroke-width="6"/><path transform="translate(5 11) rotate(-14 16 15) scale(.92)" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z" stroke="#e2405a"/></g></g></svg><span class="lname">Вселенная<small>любви, семьи и верности</small></span></a>
   <div class="links"><a href="#article">Статья</a><a href="#paths">Пути</a><a href="#single">Свободным сердцам</a><a href="#universe">Форматы</a><a href="#topics">Темы</a><a href="#life">Вживую</a><a href="#events">Со-Бытия</a><a href="#join">Участие</a><a href="#faq">Вопросы</a><a href="#feedback">Ваше мнение</a></div>
   <a class="btn primary" href="#form">Войти во Вселенную</a>
 </nav>
