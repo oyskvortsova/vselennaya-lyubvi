@@ -239,7 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .path .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:220px 220px 18px 18px}
 .path .ph svg{position:absolute;left:18px;bottom:-24px;width:84px;height:52px;margin:0;background:var(--card);border-radius:999px;padding:3px 8px;box-shadow:0 6px 18px #2b0b1c33}
 /* мозаика «как это выглядит» */
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,220px);gap:14px;margin-top:26px}
+.mosaic{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,220px);gap:14px;margin-top:26px}
 .mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:22px}
 .mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
 .mosaic figure:hover img{transform:scale(1.05)}
@@ -435,15 +435,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="life"><div class="wrap">
   <h2>Как это выглядит вживую</h2>
-  <p class="lead">Танцы, ужины, практики в кругу, семейные дни и вечера у костра. Любви учатся не за партой, а вместе.</p>
+  <p class="lead">Лекции психологов, практики в кругу, ужины, танцы, семейные дни и вечера у костра. Любви учатся не только слушая, но и проживая — вместе.</p>
   <div class="mosaic">
-    <figure class="w t"><img src="img/g-forest-dance.jpg" alt="Мужчина и женщина танцуют в солнечном лесу" loading="lazy"><figcaption>Медленные танцы</figcaption></figure>
-    <figure><img src="img/g-party.jpg" alt="Пара весело танцует на вечеринке" loading="lazy"><figcaption>Вечеринки</figcaption></figure>
+    <figure class="w t"><img src="img/g-lecture.jpg" style="object-position:72% 40%" alt="Ведущая с книгой читает лекцию небольшой группе слушательниц у флипчарта" loading="lazy"><figcaption>Лекции психологов</figcaption></figure>
     <figure><img src="img/g-circle.jpg" alt="Группа людей сидит в кругу в светлом зале" loading="lazy"><figcaption>Орбиты и практики</figcaption></figure>
-    <figure class="w"><img src="img/g-family.jpg" alt="Семья с детьми гуляет по летнему полю" loading="lazy"><figcaption>Семейные дни</figcaption></figure>
+    <figure><img src="img/g-forest-dance.jpg" alt="Мужчина и женщина танцуют в солнечном лесу" loading="lazy"><figcaption>Медленные танцы</figcaption></figure>
     <figure class="w"><img src="img/g-feast.jpg" alt="Друзья ужинают под гирляндами на открытом воздухе" loading="lazy"><figcaption>Ужины и вечера знакомств</figcaption></figure>
+    <figure><img src="img/g-party.jpg" alt="Пара весело танцует на вечеринке" loading="lazy"><figcaption>Вечеринки</figcaption></figure>
     <figure><img src="img/g-seniors.jpg" alt="Пожилая пара улыбается, прижавшись друг к другу" loading="lazy"><figcaption>Любовь в любом возрасте</figcaption></figure>
-    <figure><img src="img/g-bonfire.jpg" alt="Люди сидят у костра в лесу ночью" loading="lazy"><figcaption>Выезды и кэмпы</figcaption></figure>
+    <figure class="w t"><img src="img/g-family.jpg" alt="Семья с детьми гуляет по летнему полю" loading="lazy"><figcaption>Семейные дни</figcaption></figure>
+    <figure class="w"><img src="img/g-bonfire.jpg" alt="Люди сидят у костра в лесу ночью" loading="lazy"><figcaption>Выезды и кэмпы</figcaption></figure>
   </div>
   <p class="note">Фото-иллюстрации. На рабочем сайте здесь будут снимки с наших Со-Бытий.</p>
 </div></section>
