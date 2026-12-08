@@ -98,8 +98,10 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 /* universe */
 .uni{background:var(--blush)}
 .ugrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.orbits{aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;display:block}
-.orbits text{font:600 15px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--blush);stroke-width:5px}
+.orbits{max-width:600px;width:100%;margin:0 auto;display:block;filter:drop-shadow(0 22px 44px #2b0b1c55)}
+.orbits .tw{animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.12}}
+.dot{background:radial-gradient(circle at 35% 30%,#fff 0,var(--c) 45%,#2b0b1c 120%);box-shadow:0 0 12px var(--c)}
 .layers{display:grid;gap:14px}
 .layer{display:grid;grid-template-columns:18px minmax(0,1fr);gap:14px;align-items:start}
 .dot{width:18px;height:18px;border-radius:50%;margin-top:6px}
@@ -111,7 +113,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .fmt b{font:600 22px/1.1 "Cormorant Garamond",serif;display:block;margin-bottom:4px}
 .fmt span{font-size:15px;color:var(--soft)}
 .fmt.hot{background:var(--sky);color:var(--star)}.fmt.hot span{color:#e9cdd5}
-@media(max-width:860px){.ugrid{grid-template-columns:minmax(0,1fr)}.orbits{max-width:380px}}
+@media(max-width:860px){.ugrid{grid-template-columns:minmax(0,1fr)}}
 /* topics */
 .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:28px}
 .topic h3{display:flex;align-items:center;gap:10px;font-size:28px;margin-bottom:10px}
@@ -237,7 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .rv.in{opacity:1;transform:none}
 .spin{transform-box:fill-box;transform-origin:center;animation:orbit 18s linear infinite}
 @keyframes orbit{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin,.ticker div{animation:none!important}.rv{opacity:1;transform:none;transition:none}.mosaic img{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.spin,.ticker div,.orbits .tw{animation:none!important}.rv{opacity:1;transform:none;transition:none}.mosaic img{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -347,15 +349,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band uni" id="universe"><div class="wrap">
   <div class="ugrid">
-    <svg class="orbits" id="orbits" viewBox="0 0 520 520" role="img" aria-label="Схема: Открытый космос, внутри Созвездие, на орбите Со-Бытия, в центре Дома в Москве, Санкт-Петербурге и Дубае"></svg>
+    <svg class="orbits" id="orbits" viewBox="0 0 560 440" role="img" aria-label="Объёмная схема Вселенной: в центре светится ядро — Дома в Москве, Петербурге и Дубае; вокруг него три орбиты: ближняя — Со-Бытия, средняя — Созвездие, внешняя — Открытый космос. Чем ближе к центру, тем теснее связи"></svg>
     <div>
       <h2>Как устроена Вселенная</h2>
       <p class="lead">Чем ближе к центру, тем теснее связи. Вход свободный — дальше вы выбираете сами.</p>
       <div class="layers">
-        <div class="layer"><span class="dot" style="background:#c9a3b0"></span><div><b>Открытый космос</b>Подкаст, статьи, открытые эфиры и Telegram-канал. Бесплатно и для всех.</div></div>
-        <div class="layer"><span class="dot" style="background:#e2405a"></span><div><b>Созвездие</b>Сообщество участников: лекции, практики, орбиты, знакомства по ценностям.</div></div>
-        <div class="layer"><span class="dot" style="background:#7a1f45"></span><div><b>Со-Бытия</b>Живые встречи: практики, игры, вечеринки, мужские и женские группы, ретриты и семейные дни.</div></div>
-        <div class="layer"><span class="dot" style="background:#2b0b1c"></span><div><b>Дома</b>Места, где проходят Со-Бытия: Москва, Санкт-Петербург и Дубай.</div></div>
+        <div class="layer"><span class="dot" style="--c:#c9a3b0"></span><div><b>Открытый космос</b>Подкаст, статьи, открытые эфиры и Telegram-канал. Бесплатно и для всех.</div></div>
+        <div class="layer"><span class="dot" style="--c:#ff6f8a"></span><div><b>Созвездие</b>Сообщество участников: лекции, практики, орбиты, знакомства по ценностям.</div></div>
+        <div class="layer"><span class="dot" style="--c:#f4a582"></span><div><b>Со-Бытия</b>Живые встречи: практики, игры, вечеринки, мужские и женские группы, ретриты и семейные дни.</div></div>
+        <div class="layer"><span class="dot" style="--c:#e2405a"></span><div><b>Дома</b>Места, где проходят Со-Бытия: Москва, Санкт-Петербург и Дубай.</div></div>
       </div>
     </div>
   </div>
@@ -516,14 +518,55 @@ $('safe').innerHTML=[
  'Можно просто прийти и побыть среди своих, без обязательства с кем-то знакомиться.'
 ].map(t=>`<li><svg viewBox="0 0 32 30" aria-hidden="true"><use href="#heart" width="32" height="30" style="color:#f6b8c6"/></svg><span>${t}</span></li>`).join('');
 
-/* ---------- орбиты ---------- */
-{const rings=[[240,'#c9a3b0','Открытый космос',.18],[178,'#e2405a','Созвездие',.22],[116,'#7a1f45','Со-Бытия',.28]];
-let o='';rings.forEach(([r,c,t,op])=>{o+=`<circle cx="260" cy="260" r="${r}" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-width="1.5"/>`});
-rings.forEach(([r,c,t])=>{o+=`<text x="260" y="${260-r+28}" text-anchor="middle">${t}</text>`});
-const r2=seed(11);for(let i=0;i<26;i++){const a=r2()*Math.PI*2,rr=130+r2()*100;o+=`<circle cx="${(260+Math.cos(a)*rr).toFixed(1)}" cy="${(260+Math.sin(a)*rr).toFixed(1)}" r="${(r2()*2+1.5).toFixed(1)}" fill="#7a1f45" opacity=".7"/>`}
-[[196,'МСК'],[260,'СПб'],[324,'Дубай']].forEach(([x,t])=>{o+=`<circle cx="${x}" cy="270" r="29" fill="#2b0b1c"/><text x="${x}" y="275" text-anchor="middle" style="fill:#fff1e2;stroke:none;font-size:13px">${t}</text>`});
-o+=`<text x="260" y="326" text-anchor="middle">Дома</text>`;
-$('orbits').innerHTML=o;}
+/* ---------- орбиты (объёмная схема) ---------- */
+{const S=$('orbits'),cx=280,cy=232,deg=-12,R=deg*Math.PI/180;
+ const P=(rx,ry,a)=>{const x=rx*Math.cos(a),y=ry*Math.sin(a);return[cx+x*Math.cos(R)-y*Math.sin(R),cy+x*Math.sin(R)+y*Math.cos(R)]};
+ const orb=[
+  {n:'Открытый космос',rx:255,ry:98,c:'#c9a3b0',w:1.6,a:-2.25,k:3,d:70,r:4},
+  {n:'Созвездие',rx:192,ry:72,c:'#ff6f8a',w:2.2,a:-0.78,k:4,d:46,r:5},
+  {n:'Со-Бытия',rx:132,ry:50,c:'#f4a582',w:2.8,a:2.45,k:3,d:28,r:6}];
+ let o=`<defs>
+ <radialGradient id="osky" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#6e1f48"/><stop offset=".55" stop-color="#3a0f27"/><stop offset="1" stop-color="#1a0510"/></radialGradient>
+ <radialGradient id="ocore" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#fff7ee"/><stop offset=".3" stop-color="#ffc2cf"/><stop offset=".72" stop-color="#e2405a"/><stop offset="1" stop-color="#6d1a3e"/></radialGradient>
+ <radialGradient id="ohalo"><stop offset="0" stop-color="#ff8fa6" stop-opacity=".6"/><stop offset=".5" stop-color="#e2405a" stop-opacity=".18"/><stop offset="1" stop-color="#e2405a" stop-opacity="0"/></radialGradient>
+ ${orb.map((q,i)=>`<radialGradient id="opl${i}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${q.c}"/><stop offset="1" stop-color="#3a0f27"/></radialGradient>`).join('')}
+ <marker id="oarr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd1dc"/></marker>
+ </defs><rect width="560" height="440" rx="28" fill="url(#osky)"/>`;
+ const r2=seed(7);
+ for(let i=0;i<70;i++){const x=(r2()*540+10).toFixed(1),y=(r2()*420+10).toFixed(1),s=(r2()*1.3+.4).toFixed(1);
+  o+=`<circle cx="${x}" cy="${y}" r="${s}" fill="#fff1e2" opacity="${(r2()*.6+.25).toFixed(2)}"${i%3?'':` class="tw" style="animation-delay:-${(r2()*3).toFixed(1)}s"`}/>`}
+ o+=`<g transform="rotate(${deg} ${cx} ${cy})">`;
+ // плоскости орбит и задние половины
+ orb.forEach(q=>{o+=`<ellipse cx="${cx}" cy="${cy}" rx="${q.rx}" ry="${q.ry}" fill="${q.c}" fill-opacity=".07"/>`+
+  `<path d="M${cx-q.rx} ${cy}A${q.rx} ${q.ry} 0 0 1 ${cx+q.rx} ${cy}" fill="none" stroke="${q.c}" stroke-width="${q.w}" stroke-opacity=".38" stroke-dasharray="3 5"/>`});
+ // созвездие: звёзды-участники, связанные линиями
+ {const q=orb[1],pts=[-2.7,-1.9,-1.2,-.3,.5,1.3,2.1,2.8].map(a=>[cx+q.rx*Math.cos(a),cy+q.ry*Math.sin(a)]);
+  o+=pts.map((p,i)=>{const n=pts[(i+1)%pts.length];return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${n[0].toFixed(1)}" y2="${n[1].toFixed(1)}" stroke="#ffd1dc" stroke-opacity=".28"/>`}).join('')
+   +`<line x1="${pts[1][0].toFixed(1)}" y1="${pts[1][1].toFixed(1)}" x2="${pts[5][0].toFixed(1)}" y2="${pts[5][1].toFixed(1)}" stroke="#ffd1dc" stroke-opacity=".16"/>`
+   +pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#fff1e2"/>`).join('');}
+ // планеты, бегущие по орбитам
+ orb.forEach((q,i)=>{const path=`M${cx-q.rx} ${cy}A${q.rx} ${q.ry} 0 1 1 ${cx+q.rx} ${cy}A${q.rx} ${q.ry} 0 1 1 ${cx-q.rx} ${cy}`;
+  for(let j=0;j<q.k;j++)o+=`<circle r="${q.r}" fill="url(#opl${i})"><animateMotion dur="${q.d}s" begin="-${(j*q.d/q.k+i*3).toFixed(1)}s" repeatCount="indefinite" path="${path}"/></circle>`});
+ o+='</g>';
+ // ядро — Дома
+ o+=`<circle cx="${cx}" cy="${cy}" r="110" fill="url(#ohalo)"/><circle cx="${cx}" cy="${cy}" r="54" fill="url(#ocore)"/>`
+  +`<ellipse cx="${cx-16}" cy="${cy-22}" rx="18" ry="9" fill="#fff" opacity=".35" transform="rotate(-30 ${cx-16} ${cy-22})"/>`
+  +`<text x="${cx}" y="${cy+2}" text-anchor="middle" style="font:700 26px 'Cormorant Garamond',serif;fill:#2b0b1c">Дома</text>`
+  +`<text x="${cx}" y="${cy+20}" text-anchor="middle" style="font:700 10.5px Manrope,sans-serif;fill:#4a1230">МСК · СПб · Дубай</text>`;
+ // передние половины орбит (поверх ядра — объём)
+ o+=`<g transform="rotate(${deg} ${cx} ${cy})">`+orb.map(q=>`<path d="M${cx+q.rx} ${cy}A${q.rx} ${q.ry} 0 0 1 ${cx-q.rx} ${cy}" fill="none" stroke="${q.c}" stroke-width="${q.w+.6}" stroke-linecap="round"/>`).join('')+'</g>';
+ // подписи орбит
+ orb.forEach(q=>{const [x,y]=P(q.rx,q.ry,q.a),w=q.n.length*9.2+30;
+  o+=`<g><rect x="${(x-w/2).toFixed(1)}" y="${(y-17).toFixed(1)}" width="${w.toFixed(1)}" height="34" rx="17" fill="#2b0b1c" stroke="${q.c}" stroke-width="1.5"/>`
+   +`<circle cx="${(x-w/2+14).toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${q.c}"/>`
+   +`<text x="${(x+7).toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" style="font:700 15.5px Manrope,sans-serif;fill:#fff1e2">${q.n}</text></g>`});
+ // путь к центру
+ o+=`<path d="M520 392Q470 330 ${cx+62} ${cy+30}" fill="none" stroke="#ffd1dc" stroke-width="1.6" stroke-dasharray="5 6" marker-end="url(#oarr)" opacity=".85"/>`
+  +`<text x="538" y="414" text-anchor="end" style="font:700 12px Manrope,sans-serif;fill:#ffd1dc">вход свободный</text>`
+  +`<text x="250" y="420" text-anchor="middle" style="font:italic 500 17px 'Cormorant Garamond',serif;fill:#f6c6d1">Чем ближе к центру — тем теснее связи</text>`;
+ S.innerHTML=o;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches&&S.pauseAnimations)S.pauseAnimations();
+}
 
 /* ---------- форматы ---------- */
 const formats=[
