@@ -143,6 +143,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .note{font-size:13px;color:var(--soft);margin-top:12px}
 @media(max-width:600px){.ev{grid-template-columns:88px minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.date{font-size:28px}}
 /* pricing */
+.year s{opacity:.55;margin-right:4px}
 .price{background:var(--sky);color:var(--star)}
 .price .lead{color:#e3c7cf}
 .controls{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin:26px 0}
@@ -505,7 +506,7 @@ $('evlist').innerHTML=evs.map(e=>`<div class="ev"><div class="date">${e[0]}<smal
 
 /* ---------- тарифы ---------- */
 const L=['Онлайн: лекции, курсы, закрытые эфиры, сообщество','Знакомства по проверенным анкетам и офлайн-вечера знакомств','До 2 офлайн-мероприятий в месяц на выбор: практики, игры, мастер-классы, вечеринки','Глубокая психологическая работа в женских или мужских обучающих группах, раскрытие потенциала пары','Выезд или кэмп раз в квартал, −30% на ретриты'];
-const tiers={one:[['Звезда',2990,[1,0,0,0,0],0,'Доступ к офлайн-мероприятиям со скидкой 15%'],['Притяжение',5900,[1,1,0,0,0]],['Млечный путь',9900,[1,1,1,0,0],1],['Космос',17900,[1,1,1,1,0]],['Галактика',29900,[1,1,1,1,1]]],
+const tiers={one:[['Звезда',2990,[1,0,0,0,0],0,'Доступ к офлайн-мероприятиям со скидкой 15%'],['Притяжение',5900,[1,1,0,0,0],0,'Доступ к офлайн-мероприятиям со скидкой 15%'],['Млечный путь',9900,[1,1,1,0,0],1],['Космос',17900,[1,1,1,1,0]],['Галактика',29900,[1,1,1,1,1]]],
  pair:[['Двойная звезда',5290,[1,0,0,0,0],0,'Доступ к офлайн-мероприятиям со скидкой 15%'],['Двойной Млечный путь',17400,[1,0,1,0,0],1],['Двойной космос',31400,[1,0,1,1,0]],['Двойная галактика',51900,[1,0,1,1,1]]]};
 const KID={one:3000,pair:4000};
 let mode='one';
@@ -518,7 +519,7 @@ const render=()=>{
     const name=add&&f[4]?(mode==='one'?'Семейная галактика':'Семейная галактика для пары'):n;
     const items=L.map((t,i)=>(t=mode==='pair'&&i===4?'Выезд или кэмп раз в квартал: для одного партнёра включён, второй — со скидкой 50%, −30% на ретриты':t,mode==='pair'&&i===1)?'':`<li class="${f[i]?'':'off'}"><span>${f[i]?'✓':'·'}</span><span>${t}</span></li>`+(i===0&&ex?`<li><span>✓</span><span>${ex}</span></li>`:'')).join('')
       +(k?`<li class="${canKids?'':'off'}"><span>${canKids?'✓':'·'}</span><span>${canKids?'Семейные события и кэмп с детьми':'Опция «С детьми» — от уровня Млечный путь'}</span></li>`:'');
-    return `<div class="card${top?' top':''}"><h3>${name}</h3><div class="sum">${fmt(m)} ₽ <small>в месяц</small></div><div class="year">или ${fmt(yr)} ₽ за год</div><ul>${items}</ul><a class="btn ${top?'primary':'ghost'}" href="#form">Выбрать</a></div>`}).join('');
+    return `<div class="card${top?' top':''}"><h3>${name}</h3><div class="sum">${fmt(m)} ₽ <small>в месяц</small></div><div class="year">или <s>${fmt(m*12)} ₽</s> ${fmt(yr)} ₽ за год</div><ul>${items}</ul><a class="btn ${top?'primary':'ghost'}" href="#form">Выбрать</a></div>`}).join('');
 };
 const bOne=$('b-one'),bPair=$('b-pair');
 const setMode=m=>{mode=m;bOne.setAttribute('aria-pressed',m==='one');bPair.setAttribute('aria-pressed',m==='pair');render()};
