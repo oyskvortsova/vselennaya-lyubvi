@@ -504,18 +504,18 @@ $('evlist').innerHTML=evs.map(e=>`<div class="ev"><div class="date">${e[0]}<smal
 
 /* ---------- тарифы ---------- */
 const L=['Онлайн: лекции, курсы, закрытые эфиры, сообщество','Знакомства по проверенным анкетам и офлайн-вечера знакомств','До 2 офлайн-мероприятий в месяц на выбор: практики, игры, мастер-классы, вечеринки','Глубокая психологическая работа в женских или мужских обучающих группах, раскрытие потенциала пары','Выезд или кэмп раз в квартал, −30% на ретриты'];
-const tiers={one:[['Звезда',2990,[1,0,0,0,0]],['Притяжение',5900,[1,1,0,0,0]],['Млечный путь',9900,[1,1,1,0,0],1],['Космос',17900,[1,1,1,1,0]],['Галактика',29900,[1,1,1,1,1]]],
- pair:[['Двойная звезда',5290,[1,0,0,0,0]],['Двойной Млечный путь',17400,[1,0,1,0,0],1],['Двойной космос',31400,[1,0,1,1,0]],['Двойная галактика',51900,[1,0,1,1,1]]]};
+const tiers={one:[['Звезда',2990,[1,0,0,0,0],0,'Доступ к офлайн-мероприятиям со скидкой 15%'],['Притяжение',5900,[1,1,0,0,0]],['Млечный путь',9900,[1,1,1,0,0],1],['Космос',17900,[1,1,1,1,0]],['Галактика',29900,[1,1,1,1,1]]],
+ pair:[['Двойная звезда',5290,[1,0,0,0,0],0,'Доступ к офлайн-мероприятиям со скидкой 15%'],['Двойной Млечный путь',17400,[1,0,1,0,0],1],['Двойной космос',31400,[1,0,1,1,0]],['Двойная галактика',51900,[1,0,1,1,1]]]};
 const KID={one:3000,pair:4000};
 let mode='one';
 const fmt=v=>v.toLocaleString('ru-RU').replace(/ /g,' ');
 const kids=$('kids');
 const render=()=>{
   const k=kids.checked;
-  $('cards').innerHTML=tiers[mode].map(([n,p,f,top])=>{
+  $('cards').innerHTML=tiers[mode].map(([n,p,f,top,ex])=>{
     const canKids=f[2]===1,add=k&&canKids?KID[mode]:0,m=p+add,yr=m*10;
     const name=add&&f[4]?(mode==='one'?'Семейная галактика':'Семейная галактика для пары'):n;
-    const items=L.map((t,i)=>(t=mode==='pair'&&i===4?'Выезд или кэмп раз в квартал: для одного партнёра включён, второй — со скидкой 50%, −30% на ретриты':t,mode==='pair'&&i===1)?'':`<li class="${f[i]?'':'off'}"><span>${f[i]?'✓':'·'}</span><span>${t}</span></li>`).join('')
+    const items=L.map((t,i)=>(t=mode==='pair'&&i===4?'Выезд или кэмп раз в квартал: для одного партнёра включён, второй — со скидкой 50%, −30% на ретриты':t,mode==='pair'&&i===1)?'':`<li class="${f[i]?'':'off'}"><span>${f[i]?'✓':'·'}</span><span>${t}</span></li>`+(i===0&&ex?`<li><span>✓</span><span>${ex}</span></li>`:'')).join('')
       +(k?`<li class="${canKids?'':'off'}"><span>${canKids?'✓':'·'}</span><span>${canKids?'Семейные события и кэмп с детьми':'Опция «С детьми» — от уровня Млечный путь'}</span></li>`:'');
     return `<div class="card${top?' top':''}"><h3>${name}</h3><div class="sum">${fmt(m)} ₽ <small>в месяц</small></div><div class="year">или ${fmt(yr)} ₽ за год</div><ul>${items}</ul><a class="btn ${top?'primary':'ghost'}" href="#form">Выбрать</a></div>`}).join('');
 };
@@ -535,7 +535,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
 });
 /* ---------- анкета ---------- */
 // Адрес приёмника ответов (Google Apps Script). Пока пусто — ответы не отправляются.
-const FEEDBACK_URL='';
+const FEEDBACK_URL='https://script.google.com/macros/s/AKfycbwmTwRVKFwNdXCSgwjL6YsX6gqHk-pdBDoQSR52idNafyW6nOYBOq0Vq_GHPR9f176Fbg/exec';
 const fb=$('fb'),fbok=$('fbok');
 fb.addEventListener('submit',async e=>{e.preventDefault();
   const d=new FormData(fb),data={page:location.href};
