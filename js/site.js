@@ -91,7 +91,7 @@ const EXPERTS={
 function renderExperts(box){
   const keys=(box.dataset.keys||Object.keys(EXPERTS).join(' ')).split(' ');
   box.innerHTML=keys.map(k=>{const x=EXPERTS[k];
-    return `<div class="ex${x.lead?' lead-ex':''}"><div class="av">${x.lead?'<span>ОС</span>':ico(x.ic)}</div><div><div class="dir">${x.dir}</div><b>${x.name||x.topic}</b><div class="who2">${x.lead?x.who+'<br>Тема: «'+x.topic+'»':'Приглашённый эксперт — имя, образование и опыт объявим к запуску'}</div></div></div>`}).join('');
+    return `<div class="ex${x.lead?' lead-ex':''}"><div class="av">${x.lead?'<img src="img/founder-av.jpg" alt="Ольга Скворцова">':ico(x.ic)}</div><div><div class="dir">${x.dir}</div><b>${x.name||x.topic}</b><div class="who2">${x.lead?x.who+'<br>Тема: «'+x.topic+'»':'Приглашённый эксперт — имя, образование и опыт объявим к запуску'}</div></div></div>`}).join('');
 }
 
 /* ---------- тест «На какой орбите любви вы сейчас?» ---------- */
