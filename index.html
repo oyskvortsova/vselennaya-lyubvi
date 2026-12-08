@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Вселенная Любви</title>
+<meta name="claude:search" content="Прототип сайта сообщества «Вселенная Любви, семьи и верности» для одиноких людей, пар и семей. Сияющее звёздное сердце с парой на первом экране, фотографии-иллюстрации о любви, форматы участия (практики, игры, вечеринки, мужские и женские группы), темы лекций, безопасные знакомства для всех возрастов, расписание встреч, уровни подписки, форма заявки, анкета обратной связи для фокус-группы и статья «Человеку нужен человек» о потребности в любви. Похоже на лендинг клуба отношений или школы любви.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* VOICE occasion, tender: о любви — тепло, воздушно, немного торжественно
+   IDEA звёздный атлас любви: человек — звезда, пара — двойная звезда, сообщество — созвездие
+   PICTURE ночное небо с созвездием-сердцем, под ним на холме пара держится за руки; ниже — «моменты» в рамках, как фотографии
+   COLOUR небо винно-ночное #2b0b1c, звёзды #fff1e2, румянец #f7dfe2, роза #e2405a, тёплый закат #f4a582
+   TYPE Cormorant Garamond (заголовки, курсив для чувств) + Manrope (текст), обе с кириллицей
+   LAYOUT ноутбук: небо на первый экран, заголовок слева, пара справа; телефон: заголовок, небо с парой, кнопки */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150a10);--ink:light-dark(#22101a,#f6eaee);--soft:light-dark(#6b5560,#c7b0ba);--sky:#2b0b1c;--sky2:#5a1838;--star:#fff1e2;--blush:light-dark(#f7dfe2,#2a141e);--rose:#e2405a;--line:light-dark(#ead3d8,#3d2430);--card:light-dark(#ffffff,#1d0f16);--sun:#f4a582}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:14px}
+h3{font-size:26px;margin-bottom:6px}
+em{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.primary{background:var(--rose);color:#fff}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+.heartsep{display:block;width:120px;height:28px;margin:0 auto 18px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--star);display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px "Cormorant Garamond",serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;text-decoration:underline}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{position:relative;background:radial-gradient(110% 90% at 72% 30%,var(--sky2),var(--sky) 72%);color:var(--star);min-height:min(92svh,860px);display:grid;align-items:center}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.shot{display:block;width:100%;height:100%;object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%);mask-image:linear-gradient(to right,transparent,#000 16%)}
+.htext{align-self:center}
+.htext{position:relative;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:660px}
+.hero h1{font-size:clamp(44px,6.2vw,82px);font-weight:700}
+.hero h1 em{display:block;font-weight:500;color:#f6b8c6;font-size:.62em;margin-top:10px}
+.hero p{font-size:18px;color:#f0d9df;max-width:46ch;margin:20px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ghost{color:var(--star)}
+.where{margin-top:22px;font-size:14px;color:#d9b9c3}
+@media(max-width:1000px){.hero{display:flex;flex-direction:column;min-height:0}.shot{height:auto;aspect-ratio:1;max-height:560px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}.htext{padding-bottom:0}nav{position:static}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.links a{white-space:nowrap;flex:none}.links{scrollbar-width:none;padding-bottom:4px}}
+/* article */
+.art{background:var(--bg)}
+.art .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(28px,5vw,80px)}
+.art aside{position:sticky;top:90px;align-self:start}
+.art aside .read{font-size:14px;color:var(--soft);margin:10px 0 22px}
+.art h2{font-size:clamp(40px,5.6vw,68px)}
+.body{font-size:18px;line-height:1.7;max-width:68ch}
+.body h3{font-size:30px;margin:38px 0 12px}
+.body p{margin:0 0 16px}
+.body strong{color:var(--rose);font-weight:700}
+.pull{margin:30px 0;padding:6px 0 6px 24px;border-left:3px solid var(--rose);font:italic 500 clamp(26px,3vw,34px)/1.25 "Cormorant Garamond",serif}
+.scale{margin:26px 0 30px;background:var(--blush);border-radius:20px;padding:22px}
+.scale .bar{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--rose),#c9a3b0 50%,#7a1f45)}
+.scale .mk{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--bg)}
+.scale .ends{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:12px}
+.scale .ends span{font-weight:500;color:var(--soft);display:block;font-size:14px}
+.scale .lg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin-top:16px}
+.scale .lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.toart{display:inline-block;margin-top:18px;color:#f6b8c6;font-weight:700}
+@media(max-width:900px){.art .wrap{grid-template-columns:minmax(0,1fr)}.art aside{position:static}}
+/* manifesto */
+.mani{background:var(--blush);text-align:center}
+.mani blockquote{margin:0 auto;max-width:900px;font:500 clamp(28px,3.6vw,44px)/1.2 "Cormorant Garamond",serif}
+.mani blockquote em{color:var(--rose)}
+/* paths */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.path{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.path svg{width:96px;height:60px;display:block;margin-bottom:12px}
+.who{font-size:14px;font-weight:700;color:var(--rose);margin-bottom:6px}
+@media(max-width:860px){.paths{grid-template-columns:minmax(0,1fr)}}
+/* singles */
+.single{background:var(--sky);color:var(--star)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.single .lead{color:#e9cdd5}
+.meet{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:28px;box-shadow:0 0 80px #e2405a55}
+.ages{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.ages span{border:1.5px solid #f6b8c6;border-radius:999px;padding:8px 16px;font-weight:700;white-space:nowrap}
+.safe{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+.safe li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px}
+.safe svg{width:22px;height:22px;margin-top:3px}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}.meet{max-width:460px;margin:0 auto}}
+/* universe */
+.uni{background:var(--blush)}
+.ugrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.orbits{aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;display:block}
+.orbits text{font:600 15px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--blush);stroke-width:5px}
+.layers{display:grid;gap:14px}
+.layer{display:grid;grid-template-columns:18px minmax(0,1fr);gap:14px;align-items:start}
+.dot{width:18px;height:18px;border-radius:50%;margin-top:6px}
+.layer b{font:600 24px "Cormorant Garamond",serif;display:block}
+.fhead{margin-top:clamp(40px,5vw,64px)}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
+.fmt{background:var(--card);border-radius:20px;padding:20px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.fmt svg{width:48px;height:48px}
+.fmt b{font:600 22px/1.1 "Cormorant Garamond",serif;display:block;margin-bottom:4px}
+.fmt span{font-size:15px;color:var(--soft)}
+.fmt.hot{background:var(--sky);color:var(--star)}.fmt.hot span{color:#e9cdd5}
+@media(max-width:860px){.ugrid{grid-template-columns:minmax(0,1fr)}.orbits{max-width:380px}}
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:28px}
+.topic h3{display:flex;align-items:center;gap:10px;font-size:28px;margin-bottom:10px}
+.topic h3 svg{width:28px;height:28px;flex:none}
+.topic ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.topic li{padding-left:18px;position:relative}
+.topic li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+@media(max-width:960px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topics{grid-template-columns:minmax(0,1fr)}}
+/* moments */
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.moment{margin:0}
+.moment img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:20px}
+.moment figcaption{font:italic 500 21px/1.2 "Cormorant Garamond",serif;margin-top:10px}
+@media(max-width:700px){.moments{grid-template-columns:minmax(0,1fr)}.moment img{aspect-ratio:4/3}}
+.final{position:relative;color:#fff1e2;background:#1a0610;overflow:hidden;text-align:center}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,transparent,#1a0610cc)}
+.final .wrap{position:relative;z-index:1;padding-block:clamp(60px,10vw,140px)}
+.final h2{font-size:clamp(38px,5.4vw,64px);text-shadow:0 2px 24px #000a}
+.final p{font-size:19px;max-width:46ch;margin:0 auto 26px;text-shadow:0 1px 12px #000c}
+/* events */
+.events{display:grid;margin-top:24px;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.date{font:700 34px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.date small{display:block;font:500 14px Manrope,sans-serif;color:var(--soft);margin-top:4px}
+.ev b{font-size:18px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blush);white-space:nowrap}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:600px){.ev{grid-template-columns:88px minmax(0,1fr)}.ev .tag{grid-column:2;justify-self:start}.date{font-size:28px}}
+/* pricing */
+.price{background:var(--sky);color:var(--star)}
+.price .lead{color:#e3c7cf}
+.controls{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin:26px 0}
+.seg{display:inline-flex;background:#ffffff1a;border-radius:999px;padding:4px}
+.seg button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--star);font:700 15px Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--star);color:var(--sky)}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--rose)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:#ffffff0f;border:1px solid #ffffff26;border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.card.top{background:var(--star);color:var(--sky);border-color:var(--star)}
+.card h3{font-size:30px}
+.sum{font:700 34px/1.1 "Cormorant Garamond",serif;margin:8px 0 2px;white-space:nowrap}
+.sum small{font:500 14px Manrope,sans-serif}
+.year{font-size:14px;opacity:.8;margin-bottom:14px}
+.card ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:15px}
+.card li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.card li.off{opacity:.4}
+.card .btn{margin-top:auto}
+.card.top .ghost{color:var(--sky)}
+.guest{margin-top:18px;font-size:15px;color:#e3c7cf}
+/* rituals */
+.rit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:24px}
+.rit svg{width:64px;height:64px;margin-bottom:10px}
+@media(max-width:860px){.rit{grid-template-columns:minmax(0,1fr)}}
+/* faq + form */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px}
+details p{margin:10px 0 0;color:var(--soft)}
+form{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;align-self:start}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+input[type=text],input[type=email],select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#ok{display:none;background:var(--blush);border-radius:14px;padding:14px;font-size:15px}
+/* feedback */
+[hidden]{display:none!important}
+.fb{background:var(--blush)}
+.fb .wrap{max-width:860px}
+#fb{background:var(--card);gap:26px;margin-top:28px}
+.q{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.q legend{font:600 24px/1.2 "Cormorant Garamond",serif;padding:0;margin-bottom:10px}
+.q legend small{display:block;font:500 14px Manrope,sans-serif;color:var(--soft);margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:block;font-weight:500;font-size:15px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg);transition:background .15s,border-color .15s}
+.opts input:checked+span{background:var(--rose);border-color:var(--rose);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.opts.nps span{min-width:44px;justify-content:center;padding:0 8px}
+.scale-l{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+#fb textarea{font:16px/1.5 Manrope,sans-serif;min-height:96px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+#fbok{display:none;background:var(--blush);border-radius:14px;padding:16px;font-size:16px}
+.fbfab{position:fixed;right:18px;bottom:18px;z-index:20;box-shadow:0 8px 24px rgba(43,11,28,.35)}
+.fbfab svg{margin-right:8px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--sky);color:#e3c7cf;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.spin{transform-box:fill-box;transform-origin:center;animation:orbit 18s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- библиотека силуэтов -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="man" viewBox="0 0 60 200"><g fill="currentColor" stroke="currentColor" stroke-linecap="round"><circle cx="30" cy="22" r="13" stroke="none"/><path stroke="none" d="M13 40Q30 33 47 40L50 108L43 110L41 200H33L30 126L27 200H19L17 110L10 108Z"/><path fill="none" stroke-width="8" d="M13 46L8 106M47 46L52 106"/></g></symbol>
+    <symbol id="woman" viewBox="0 0 60 200"><g fill="currentColor" stroke="currentColor" stroke-linecap="round"><circle cx="28" cy="32" r="11.5" stroke="none"/><path stroke="none" d="M17 30Q22 14 36 21Q44 42 41 66Q33 54 30 44Z"/><path stroke="none" d="M18 48Q28 42 38 48L40 90L54 196H4L16 90Z"/><path fill="none" stroke-width="7" d="M19 54L13 102M38 54L44 102"/></g></symbol>
+    <symbol id="child" viewBox="0 0 40 120"><g fill="currentColor" stroke="currentColor" stroke-linecap="round"><circle cx="20" cy="15" r="10" stroke="none"/><path stroke="none" d="M10 30Q20 26 30 30L32 74L26 75L25 120H20L20 84L15 120H10L9 75L8 74Z"/><path fill="none" stroke-width="6" d="M10 34L4 70M30 34L36 70"/></g></symbol>
+    <symbol id="couple" viewBox="0 0 120 200"><g fill="currentColor" stroke="currentColor" stroke-linecap="round"><circle cx="30" cy="22" r="13" stroke="none"/><path stroke="none" d="M13 40Q30 33 47 40L50 108L43 110L41 200H33L30 126L27 200H19L17 110L10 108Z"/><path fill="none" stroke-width="8" d="M13 46L8 106M47 46L64 100"/><g transform="translate(60 0)"><circle cx="28" cy="32" r="11.5" stroke="none"/><path stroke="none" d="M17 30Q22 14 36 21Q44 42 41 66Q33 54 30 44Z"/><path stroke="none" d="M18 48Q28 42 38 48L40 90L54 196H4L16 90Z"/><path fill="none" stroke-width="7" d="M38 54L44 102M19 54L6 100"/></g></g></symbol>
+    <symbol id="heart" viewBox="0 0 32 30"><path fill="currentColor" d="M16 29C6 21 1 15 1 9A7.5 7.5 0 0 1 16 5A7.5 7.5 0 0 1 31 9C31 15 26 21 16 29Z"/></symbol>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd1dc" stop-opacity=".95"/><stop offset="1" stop-color="#e2405a" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<nav>
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="4" fill="#fff1e2"/><circle cx="18" cy="13" r="3" fill="#e2405a"/><circle cx="13.5" cy="13" r="10" fill="none" stroke="#fff1e2" stroke-opacity=".5"/></svg>Вселенная</a>
+  <div class="links"><a href="#article">Статья</a><a href="#paths">Пути</a><a href="#single">Для одиноких</a><a href="#universe">Форматы</a><a href="#topics">Темы</a><a href="#events">Со-Бытия</a><a href="#join">Участие</a><a href="#faq">Вопросы</a><a href="#feedback">Ваше мнение</a></div>
+  <a class="btn primary" href="#form">Войти во Вселенную</a>
+</nav>
+
+<header class="hero" id="top">
+  <img class="shot" src="img/pair-heart.jpg" alt="Мужчина и женщина нежно тянутся друг к другу внутри сияющего сердца" fetchpriority="high">
+  <div class="htext">
+    <h1>Вселенная Любви, семьи и верности<em>место, где любовь находят, берегут и возвращают</em></h1>
+    <p>Если вы одни — здесь можно встретить своего человека. Если вы вместе — снова влюбиться друг в друга. Если стало трудно — вспомнить, почему вы когда-то выбрали друг друга.</p>
+    <div class="cta"><a class="btn primary" href="#form">Стать Гостем бесплатно</a><a class="btn ghost" href="#join">Выбрать уровень</a></div>
+    <a class="toart" href="#article">Прочитайте сначала: «Человеку нужен человек» →</a>
+    <div class="where">Онлайн по всему миру · Дома в Москве, Санкт-Петербурге и Дубае</div>
+  </div>
+</header>
+
+<section class="band mani"><div class="wrap">
+  <svg class="heartsep" viewBox="0 0 120 28" aria-hidden="true"><path d="M0 14H44M76 14H120" stroke="var(--rose)" stroke-opacity=".5"/><use href="#heart" x="47" y="0" width="26" height="26" style="color:var(--rose)"/></svg>
+  <blockquote>Мы верим, что любовь — не удача, а <em>умение</em>. Ему можно научиться, его можно беречь, к нему можно <em>вернуться</em>. И легче всего — среди тех, кто верит в то же.</blockquote>
+</div></section>
+
+<article class="band art" id="article"><div class="wrap">
+  <aside>
+    <h2>Человеку нужен человек</h2>
+    <div class="read">Статья · чтение 4 минуты</div>
+    <a class="btn primary" href="#form">Найти своих людей</a>
+  </aside>
+  <div class="body">
+    <p>Однажды Фрейда спросили, как должен жить нормальный человек. Он ответил двумя словами: <strong>любить и работать</strong>. С тех пор психология много раз возвращалась к этому ответу и всё больше убеждалась: в нём уложено почти всё, что нужно взрослому человеку для счастья.</p>
+
+    <h3>Две силы внутри каждого</h3>
+    <p>Немецкий психолог Экхард Рёдигер, опираясь на теорию привязанности Джона Боулби и модель эмоциональных потребностей Джеффри Янга, описывает два полюса человеческой природы. Первый — <strong>потребность в привязанности</strong>: быть рядом, быть нужным, принадлежать. Второй — <strong>потребность в автономности</strong>: расти, достигать, решать самому.</p>
+    <p>Обе силы нужны. Беда начинается, когда одна вытесняет другую.</p>
+    <div class="scale" role="img" aria-label="Шкала от привязанности до автономности: точка баланса в середине, средний современный человек сильно смещён к автономности">
+      <div class="ends"><div>Привязанность<span>близость, принадлежность</span></div><div style="text-align:right">Автономность<span>достижения, независимость</span></div></div>
+      <div class="bar"><span class="mk" style="left:50%;background:#fff1e2;box-shadow:0 0 0 2px #7a1f45"></span><span class="mk" style="left:82%;background:var(--rose)"></span></div>
+      <div class="lg"><span><i style="background:#fff1e2;box-shadow:0 0 0 2px #7a1f45"></i>баланс, в котором человеку хорошо</span><span><i style="background:var(--rose)"></i>где часто оказывается современный человек</span></div>
+    </div>
+
+    <h3>Почему успешные так часто одиноки</h3>
+    <p>Наше время учит автономности: самореализация, лидерство, результат, «сделай себя сам». Чем дальше мы идём по этой дороге, тем незаметнее остаёмся одни — каждый в своей капсуле.</p>
+    <p>А потребность в любви никуда не девается. Её пробуют заглушить деньгами, покупками, впечатлениями, удовольствиями, бесконечной лентой. Это помогает — ненадолго. Потому что <strong>потребность в любви базовая</strong>, и заменители работают только на короткой дистанции. На длинной они слишком часто приводят к опустошению, депрессии и вопросу «зачем всё это?».</p>
+
+    <h3>Нам нужно, чтобы нас видели</h3>
+    <p>Каждому из нас важно отражаться в других людях: чтобы нас замечали, понимали, радовались нам. Чтобы кто-то своей реакцией подтверждал: ты есть, ты важен, с тобой моя жизнь теплее и ярче. И так же сильно нам нужно дарить это ощущение другим.</p>
+    <p>Фрицу Перлзу приписывают прекрасную мысль: каждому нужен <em>свидетель жизни</em> — тот, кто видит, понимает, признаёт и сопровождает нас, а мы его. Рядом с таким человеком появляется опора:</p>
+    <blockquote class="pull">«Моя история важна. Я ценен. Я не один».</blockquote>
+    <p>Даже уединение приятно только тогда, когда есть к кому вернуться и где тебя ждут. Когда таких людей нет, тишина превращается в тоску.</p>
+
+    <h3>Самое горькое одиночество — вдвоём</h3>
+    <p>Одиночество бывает и рядом с человеком. Когда тот, с кем хочется быть, словно говорит: «мне не интересно», «я тебя не вижу», «есть ты или нет — всё равно». Особенно больно, если тепло когда-то было, а потом ушло. Попытки снова и снова стучать в закрытую дверь затягивают всё глубже, как воронка, и отнимают самое важное — ощущение собственной ценности.</p>
+
+    <h3>Повернуться к себе — и к тем, кто рядом</h3>
+    <p>В какой-то момент приходится честно ответить себе: продолжать тонуть или остановиться и посмотреть на то, что болит. Иногда ответ — вернуть тепло в свою пару, если двое к этому готовы. Иногда — перестать оставаться там, где вас не ценят. И обязательно — <strong>повернуться туда, где вас видят</strong>.</p>
+    <p>Мы не самодостаточны, и нам никогда не будет достаточно только самих себя. Человеку нужен человек — это не слабость, а наша базовая потребность.</p>
+    <p>Поэтому мы и создаём Вселенную Любви, семьи и верности: место, где можно найти своего человека, снова встретиться со своим партнёром и просто быть среди тех, кто вас видит.</p>
+  </div>
+</div></article>
+
+<section class="band" id="paths"><div class="wrap">
+  <h2>Три пути — один для каждого</h2>
+  <p class="lead">Вы приходите с тем, что есть сейчас. Путь меняется вместе с вами: встретили человека — переходите на путь глубины вдвоём.</p>
+  <div class="paths">
+    <div class="path"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="30" cy="30" r="7" fill="var(--rose)"/><circle cx="70" cy="30" r="4" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="3 3"/><path d="M40 30h20" stroke="var(--rose)" stroke-dasharray="2 4"/></svg>
+      <div class="who">Если вы одни</div><h3>Путь к встрече</h3><p>Внутренняя работа, чтобы быть готовым к любви, и живые знакомства с людьми, которым важны те же ценности. Без бесконечных анкет и свайпов.</p></div>
+    <div class="path"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="38" cy="30" r="7" fill="var(--rose)"/><circle cx="58" cy="30" r="7" fill="var(--rose)"/><circle cx="48" cy="30" r="22" fill="none" stroke="var(--rose)" stroke-opacity=".4"/></svg>
+      <div class="who">Если вы в паре</div><h3>Путь глубины</h3><p>Уйти от быта и скуки, снова услышать друг друга, раскрыть полноту и красоту отношений — на практиках, вечерах и выездах вдвоём.</p></div>
+    <div class="path"><svg viewBox="0 0 96 60" aria-hidden="true"><circle cx="26" cy="32" r="6" fill="var(--rose)"/><circle cx="70" cy="32" r="6" fill="var(--rose)"/><path d="M33 32C42 14 54 14 63 32" fill="none" stroke="var(--rose)" stroke-width="2"/><use href="#heart" x="41" y="4" width="14" height="13" style="color:var(--rose)"/></svg>
+      <div class="who">Если в паре трудно</div><h3>Путь возвращения</h3><p>Бережная программа для пар на грани развода: разобраться, что случилось, и снова увидеть ценность своей семьи. С психологом, без осуждения.</p></div>
+  </div>
+</div></section>
+
+<section class="band single" id="single"><div class="wrap sgrid">
+  <img class="meet" src="img/single-sphere.jpg" alt="Девушка в лёгком платье внутри светящейся сферы-сердца, которую бережно держат ладони" loading="lazy">
+  <div>
+    <h2>Безопасное место, чтобы встретить свою любовь</h2>
+    <p class="lead">В 25, в 45 и в 70 — любить и быть любимым хочется в любом возрасте. Здесь не нужно «продавать себя» в анкете. Вы просто приходите туда, где рядом люди с теми же ценностями.</p>
+    <div class="ages"><span>25–35</span><span>35–50</span><span>50+</span><span>общие встречи</span></div>
+    <ul class="safe" id="safe"></ul>
+    <a class="btn primary" href="#form">Прийти на вечер знакомств</a>
+  </div>
+</div></section>
+
+<section class="band uni" id="universe"><div class="wrap">
+  <div class="ugrid">
+    <svg class="orbits" id="orbits" viewBox="0 0 520 520" role="img" aria-label="Схема: Открытый космос, внутри Созвездие, на орбите Со-Бытия, в центре Дома в Москве, Санкт-Петербурге и Дубае"></svg>
+    <div>
+      <h2>Как устроена Вселенная</h2>
+      <p class="lead">Чем ближе к центру, тем теснее связи. Вход свободный — дальше вы выбираете сами.</p>
+      <div class="layers">
+        <div class="layer"><span class="dot" style="background:#c9a3b0"></span><div><b>Открытый космос</b>Подкаст, статьи, открытые эфиры и Telegram-канал. Бесплатно и для всех.</div></div>
+        <div class="layer"><span class="dot" style="background:#e2405a"></span><div><b>Созвездие</b>Сообщество участников: лекции, практики, круги, знакомства по ценностям.</div></div>
+        <div class="layer"><span class="dot" style="background:#7a1f45"></span><div><b>Со-Бытия</b>Живые встречи: практики, игры, вечеринки, мужские и женские группы, ретриты и семейные дни.</div></div>
+        <div class="layer"><span class="dot" style="background:#2b0b1c"></span><div><b>Дома</b>Места, где проходят Со-Бытия: Москва, Санкт-Петербург и Дубай.</div></div>
+      </div>
+    </div>
+  </div>
+  <h2 class="fhead">Как мы проводим время вместе</h2>
+  <p class="lead">Не только слушаем лекции. Чувствуем, играем, танцуем, говорим о важном — и учимся любви на практике.</p>
+  <div class="formats" id="formats"></div>
+</div></section>
+
+<section class="band" id="topics"><div class="wrap">
+  <h2>О чём будем говорить и что практиковать</h2>
+  <p class="lead">Темы лекций, практик и мастер-классов. Ведут психологи, семейные терапевты, сексологи и ведущие телесных практик.</p>
+  <div class="topics" id="topiclist"></div>
+</div></section>
+
+<section class="band uni" id="moments"><div class="wrap">
+  <h2>Моменты, ради которых всё это</h2>
+  <div class="moments">
+    <figure class="moment"><img src="img/hero-couple.jpg" alt="Пара внутри звёздного сердца" loading="lazy"><figcaption>Встретить своего человека</figcaption></figure>
+    <figure class="moment"><img src="img/heart-net.jpg" alt="Сердце, сплетённое из светящихся нитей и звёзд" loading="lazy"><figcaption>Созвездие, где все связаны</figcaption></figure>
+    <figure class="moment"><img src="img/heart-light.jpg" alt="Красное сердце в луче света среди маленьких сердец" loading="lazy"><figcaption>Любовь, которая светит дальше</figcaption></figure>
+  </div>
+  <p class="note">На рабочем сайте сюда добавятся живые фотографии с наших Со-Бытий — пар, семей и вечеров знакомств.</p>
+</div></section>
+
+<section class="band" id="events"><div class="wrap">
+  <h2>Ближайшие Со-Бытия</h2>
+  <p class="lead">Встречи, где знакомятся, учатся, танцуют и просто бывают вместе. Участникам Орбиты и Галактики они входят в подписку.</p>
+  <div class="events" id="evlist"></div>
+  <p class="note">Пример расписания: названия и даты условные.</p>
+</div></section>
+
+<section class="band price" id="join"><div class="wrap">
+  <h2>Участие во Вселенной</h2>
+  <p class="lead">Каждый следующий уровень — это предыдущий плюс новый слой. Для пар — те же уровни, без знакомств.</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Для кого"><button type="button" id="b-one" aria-pressed="true">Я один / одна</button><button type="button" id="b-pair" aria-pressed="false">Мы пара</button></div>
+    <label class="chk"><input type="checkbox" id="kids"> С детьми — семейные события и кэмпы</label>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="guest">Гость — бесплатно: открытые эфиры, подкаст и одно пробное Со-Бытие. Годовая оплата — два месяца в подарок.</p>
+</div></section>
+
+<section class="band" id="rituals"><div class="wrap">
+  <h2>Ритуалы Вселенной</h2>
+  <p class="lead">Любовь держится на моментах, которые хочется помнить. Мы их создаём.</p>
+  <div class="rit">
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="8" fill="var(--rose)"/><g stroke="var(--rose)" stroke-width="2"><path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/></g></svg>
+      <h3>Зажжение звезды</h3><p>Вступление в Созвездие — не нажатие кнопки, а встреча, где вас представляют сообществу.</p></div>
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="32" r="8" fill="var(--rose)"/><circle cx="42" cy="32" r="6" fill="var(--rose)" fill-opacity=".6"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--rose)" stroke-dasharray="4 5"/></svg>
+      <h3>Двойная звезда зажглась</h3><p>Если двое нашли друг друга во Вселенной, первый месяц парного участия — в подарок.</p></div>
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="36" r="12" fill="none" stroke="var(--rose)" stroke-width="3"/><circle cx="40" cy="36" r="12" fill="none" stroke="var(--rose)" stroke-width="3"/><use href="#heart" x="25" y="6" width="14" height="13" style="color:var(--rose)"/></svg>
+      <h3>Обновление обетов</h3><p>Раз в год пары, которые этого хотят, заново говорят друг другу самые важные слова — в кругу своих.</p></div>
+  </div>
+</div></section>
+
+<section class="band uni" id="faq"><div class="wrap two">
+  <div>
+    <h2>Частые вопросы</h2>
+    <details open><summary>Чем Вселенная отличается от курсов по отношениям?</summary><p>Курс заканчивается, а сообщество остаётся. Здесь вы не только учитесь, но и живёте среди людей, для которых любовь и верность — главное: встречаетесь, дружите, знакомитесь, растёте вместе.</p></details>
+    <details><summary>Мне за 50. Это для меня?</summary><p>Да. Есть встречи для 50+ и общие встречи для всех возрастов. Любви все возрасты покорны — и у нас для неё есть место.</p></details>
+    <details><summary>Насколько это безопасно?</summary><p>Каждый участник знакомств проходит проверку анкеты и разговор с куратором. На встречах всегда есть ведущий, а правила сообщества защищают границы каждого: «нет» — нормальный ответ.</p></details>
+    <details><summary>Что такое тантра и парные практики у вас?</summary><p>Это бережные практики осознанной близости, доверия и контакта: дыхание, внимание, прикосновение, взгляд. Проходят в одежде, с сертифицированными ведущими, и всегда добровольно.</p></details>
+    <details><summary>Мы на грани развода. Нам сюда?</summary><p>Да, для вас есть Путь возвращения: диагностика, работа с психологом и встречи с парами, которые через это прошли. Начать можно с бесплатной консультации.</p></details>
+    <details><summary>Можно ли приходить с детьми?</summary><p>Да. Добавьте опцию «С детьми» к Орбите или Галактике — будут семейные дни, события для детей и семейный кэмп.</p></details>
+    <details><summary>Я живу не в Москве, не в Петербурге и не в Дубае</summary><p>Вся онлайн-часть доступна из любой точки мира. Выезды и кэмпы открыты для всех, а новые Дома появятся там, где соберётся сообщество.</p></details>
+    <details><summary>Можно ли отменить участие?</summary><p>Да, в любой момент. Помесячная подписка просто не продлевается со следующего месяца.</p></details>
+  </div>
+  <form id="form" novalidate>
+    <h3>Стать Гостем Вселенной</h3>
+    <p style="margin:0;color:var(--soft)">Оставьте контакты — пришлём приглашение на первое открытое Со-Бытие.</p>
+    <label for="f-name">Имя<input type="text" id="f-name" autocomplete="given-name" required></label>
+    <label for="f-mail">Почта<input type="email" id="f-mail" autocomplete="email" required></label>
+    <label for="f-who">Сейчас я<select id="f-who"><option>Один / одна</option><option>В паре</option><option>Мы в паре, и нам трудно</option></select></label>
+    <label for="f-city">Город<select id="f-city"><option>Москва</option><option>Санкт-Петербург</option><option>Дубай</option><option>Другой город — пока онлайн</option></select></label>
+    <button class="btn primary" type="submit">Получить приглашение</button>
+    <div id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<section class="band fb" id="feedback"><div class="wrap">
+  <h2>Помогите нам создать Вселенную</h2>
+  <p class="lead">Это прототип сайта, и вы — среди первых, кто его видит. Ответьте на несколько вопросов — 3 минуты, анонимно. Каждый ответ мы прочитаем.</p>
+  <form id="fb" novalidate>
+<fieldset class="q"><legend>Первое впечатление от сайта</legend><div class="opts nps"><label><input type="radio" name="impression" value="1"><span>1</span></label><label><input type="radio" name="impression" value="2"><span>2</span></label><label><input type="radio" name="impression" value="3"><span>3</span></label><label><input type="radio" name="impression" value="4"><span>4</span></label><label><input type="radio" name="impression" value="5"><span>5</span></label></div><div class="scale-l"><span>1 — совсем не моё</span><span>5 — очень откликается</span></div></fieldset>
+<fieldset class="q"><legend>Понятно ли, что это за проект и для кого он?</legend><div class="opts"><label><input type="radio" name="clear" value="Да, сразу понятно"><span>Да, сразу понятно</span></label><label><input type="radio" name="clear" value="Частично"><span>Частично</span></label><label><input type="radio" name="clear" value="Нет, не понятно"><span>Нет, не понятно</span></label></div></fieldset>
+<fieldset class="q"><legend>Кто вы сейчас?</legend><div class="opts"><label><input type="radio" name="status" value="Один / одна"><span>Один / одна</span></label><label><input type="radio" name="status" value="В паре"><span>В паре</span></label><label><input type="radio" name="status" value="В паре, и нам трудно"><span>В паре, и нам трудно</span></label><label><input type="radio" name="status" value="В разводе"><span>В разводе</span></label><label><input type="radio" name="status" value="Другое"><span>Другое</span></label></div></fieldset>
+<fieldset class="q"><legend>Ваш возраст</legend><div class="opts"><label><input type="radio" name="age" value="до 25"><span>до 25</span></label><label><input type="radio" name="age" value="25–34"><span>25–34</span></label><label><input type="radio" name="age" value="35–44"><span>35–44</span></label><label><input type="radio" name="age" value="45–54"><span>45–54</span></label><label><input type="radio" name="age" value="55+"><span>55+</span></label></div></fieldset>
+<fieldset class="q"><legend>Что зацепило больше всего?<small>можно выбрать несколько</small></legend><div class="opts"><label><input type="checkbox" name="liked" value="Статья"><span>Статья</span></label><label><input type="checkbox" name="liked" value="Безопасные знакомства"><span>Безопасные знакомства</span></label><label><input type="checkbox" name="liked" value="Форматы и практики"><span>Форматы и практики</span></label><label><input type="checkbox" name="liked" value="Темы лекций"><span>Темы лекций</span></label><label><input type="checkbox" name="liked" value="Со-Бытия"><span>Со-Бытия</span></label><label><input type="checkbox" name="liked" value="Мужские и женские группы"><span>Мужские и женские группы</span></label><label><input type="checkbox" name="liked" value="Дома в городах"><span>Дома в городах</span></label><label><input type="checkbox" name="liked" value="Дизайн и фото"><span>Дизайн и фото</span></label></div></fieldset>
+<fieldset class="q"><legend>Какой уровень участия вы бы выбрали?<small>цены — в месяц</small></legend><div class="opts"><label><input type="radio" name="tier" value="Гость — бесплатно"><span>Гость — бесплатно</span></label><label><input type="radio" name="tier" value="Звезда — 990 ₽"><span>Звезда — 990 ₽</span></label><label><input type="radio" name="tier" value="Притяжение — 1 990 ₽"><span>Притяжение — 1 990 ₽</span></label><label><input type="radio" name="tier" value="Орбита — 4 900 ₽"><span>Орбита — 4 900 ₽</span></label><label><input type="radio" name="tier" value="Галактика — 9 900 ₽"><span>Галактика — 9 900 ₽</span></label><label><input type="radio" name="tier" value="Двойная звезда — 1 490 ₽"><span>Двойная звезда — 1 490 ₽</span></label><label><input type="radio" name="tier" value="Двойная орбита — 7 400 ₽"><span>Двойная орбита — 7 400 ₽</span></label><label><input type="radio" name="tier" value="Двойная галактика — 14 900 ₽"><span>Двойная галактика — 14 900 ₽</span></label><label><input type="radio" name="tier" value="Пока не готов(а) платить"><span>Пока не готов(а) платить</span></label></div></fieldset>
+<fieldset class="q"><legend>Как вам цены?</legend><div class="opts"><label><input type="radio" name="price" value="Дёшево"><span>Дёшево</span></label><label><input type="radio" name="price" value="Нормально"><span>Нормально</span></label><label><input type="radio" name="price" value="Дорого"><span>Дорого</span></label><label><input type="radio" name="price" value="Сложно сказать"><span>Сложно сказать</span></label></div></fieldset>
+<fieldset class="q"><legend>Нравится ли название «Вселенная Любви, семьи и верности»?</legend><div class="opts"><label><input type="radio" name="name" value="Очень"><span>Очень</span></label><label><input type="radio" name="name" value="Скорее да"><span>Скорее да</span></label><label><input type="radio" name="name" value="Скорее нет"><span>Скорее нет</span></label><label><input type="radio" name="name" value="Нет"><span>Нет</span></label></div></fieldset>
+<fieldset class="q"><legend>Насколько вероятно, что вы посоветуете Вселенную другу?</legend><div class="opts nps"><label><input type="radio" name="nps" value="0"><span>0</span></label><label><input type="radio" name="nps" value="1"><span>1</span></label><label><input type="radio" name="nps" value="2"><span>2</span></label><label><input type="radio" name="nps" value="3"><span>3</span></label><label><input type="radio" name="nps" value="4"><span>4</span></label><label><input type="radio" name="nps" value="5"><span>5</span></label><label><input type="radio" name="nps" value="6"><span>6</span></label><label><input type="radio" name="nps" value="7"><span>7</span></label><label><input type="radio" name="nps" value="8"><span>8</span></label><label><input type="radio" name="nps" value="9"><span>9</span></label><label><input type="radio" name="nps" value="10"><span>10</span></label></div><div class="scale-l"><span>0 — точно нет</span><span>10 — обязательно</span></div></fieldset>
+<fieldset class="q"><legend>Чего не хватает, что смущает или вызывает сомнения?</legend><textarea name="missing" aria-label="Чего не хватает"></textarea></fieldset>
+<fieldset class="q"><legend>Что ещё хотите нам сказать?</legend><textarea name="comment" aria-label="Комментарий"></textarea></fieldset>
+<fieldset class="q"><legend>Хотите получить приглашение на первое Со-Бытие?<small>необязательно — оставьте контакт, если хотите</small></legend><input type="text" name="contact" aria-label="Контакт" placeholder="Имя и телефон, почта или Telegram"></fieldset>
+    <button class="btn primary" type="submit">Отправить ответы</button>
+    <div id="fbok" role="status"></div>
+  </form>
+</div></section>
+<a class="btn primary fbfab" href="#feedback"><svg width="18" height="17" aria-hidden="true"><use href="#heart" fill="currentColor"/></svg>Оставить отзыв</a>
+
+<section class="final"><img src="img/heart-rays.jpg" alt="" loading="lazy"><div class="wrap">
+  <h2>Ваша история любви начинается здесь</h2>
+  <p>Первая встреча — бесплатно. Приходите таким, какой вы есть сейчас: одним, вдвоём или всей семьёй.</p>
+  <a class="btn primary" href="#form">Войти во Вселенную</a>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font:600 22px 'Cormorant Garamond',serif;color:#fff1e2">Вселенная Любви, семьи и верности</b><br>Дома: Москва · Санкт-Петербург · Дубай · онлайн по всему миру</div>
+  <div>Контакты и соцсети появятся к запуску<br>Прототип сайта, 2026</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const seed=v=>{let s=v;return()=>(s=s*16807%2147483647)/2147483647};
+const IC={
+ heart:'<use href="#heart" x="8" y="9" width="32" height="30" fill="currentColor"/>',
+ book:'<path d="M8 12q8-4 16 2q8-6 16-2v26q-8-4-16 2q-8-6-16-2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 14v26" stroke="currentColor" stroke-width="2"/>',
+ flame:'<path d="M24 6c4 8 12 12 12 22a12 12 0 0 1-24 0c0-6 4-9 5-14c3 4 3 7 5 8c2-5 1-10 2-16z" fill="currentColor"/>',
+ rings:'<circle cx="18" cy="27" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="27" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 4l3 5h-6z" fill="currentColor"/>',
+ dice:'<rect x="9" y="9" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="17" r="2.6" fill="currentColor"/><circle cx="31" cy="31" r="2.6" fill="currentColor"/><use href="#heart" x="19" y="19" width="10" height="9" fill="currentColor"/>',
+ note:'<path d="M18 34V12l20-5v22" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="14" cy="34" r="5" fill="currentColor"/><circle cx="34" cy="29" r="5" fill="currentColor"/>',
+ male:'<circle cx="20" cy="28" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 20L39 9M30 9h9v9" fill="none" stroke="currentColor" stroke-width="3"/>',
+ female:'<circle cx="24" cy="19" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 30v12M18 37h12" stroke="currentColor" stroke-width="3"/>',
+ circle:[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${(24+14*Math.cos(i*Math.PI/4)).toFixed(1)}" cy="${(24+14*Math.sin(i*Math.PI/4)).toFixed(1)}" r="3.4" fill="currentColor"/>`).join('')+'<use href="#heart" x="19" y="19" width="10" height="9" fill="currentColor"/>',
+ tent:'<path d="M4 40L24 8L44 40z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 40l-6-12h12z" fill="currentColor"/><circle cx="38" cy="10" r="3" fill="currentColor"/>',
+ family:'<circle cx="14" cy="14" r="5" fill="currentColor"/><circle cx="34" cy="14" r="5" fill="currentColor"/><circle cx="24" cy="26" r="4" fill="currentColor"/><path d="M8 40v-14q6-4 12 0M28 26q6-4 12 0v14M20 42v-8h8v8" fill="none" stroke="currentColor" stroke-width="3"/>',
+ talk:'<path d="M6 10h36v22H22l-8 8v-8H6z" fill="none" stroke="currentColor" stroke-width="2.5"/><use href="#heart" x="17" y="14" width="14" height="13" fill="currentColor"/>',
+ breath:'<circle cx="24" cy="24" r="6" fill="currentColor"/><circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>'
+};
+const ico=k=>`<svg viewBox="0 0 48 48" aria-hidden="true" style="color:var(--rose)">${IC[k]}</svg>`;
+
+
+
+$('safe').innerHTML=[
+ 'Каждый участник знакомств проходит проверку анкеты и личный разговор с куратором.',
+ 'На каждой встрече есть ведущий. Никакого давления и «свиданий на скорость».',
+ 'Встречи по возрастам и интересам: 25–35, 35–50, 50+ — и общие для всех.',
+ 'Правила сообщества: уважение, конфиденциальность, «нет» — нормальный ответ.',
+ 'Можно просто прийти и побыть среди своих, без обязательства с кем-то знакомиться.'
+].map(t=>`<li><svg viewBox="0 0 32 30" aria-hidden="true"><use href="#heart" width="32" height="30" style="color:#f6b8c6"/></svg><span>${t}</span></li>`).join('');
+
+/* ---------- орбиты ---------- */
+{const rings=[[240,'#c9a3b0','Открытый космос',.18],[178,'#e2405a','Созвездие',.22],[116,'#7a1f45','Со-Бытия',.28]];
+let o='';rings.forEach(([r,c,t,op])=>{o+=`<circle cx="260" cy="260" r="${r}" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-width="1.5"/>`});
+rings.forEach(([r,c,t])=>{o+=`<text x="260" y="${260-r+28}" text-anchor="middle">${t}</text>`});
+const r2=seed(11);for(let i=0;i<26;i++){const a=r2()*Math.PI*2,rr=130+r2()*100;o+=`<circle cx="${(260+Math.cos(a)*rr).toFixed(1)}" cy="${(260+Math.sin(a)*rr).toFixed(1)}" r="${(r2()*2+1.5).toFixed(1)}" fill="#7a1f45" opacity=".7"/>`}
+[[196,'МСК'],[260,'СПб'],[324,'Дубай']].forEach(([x,t])=>{o+=`<circle cx="${x}" cy="270" r="29" fill="#2b0b1c"/><text x="${x}" y="275" text-anchor="middle" style="fill:#fff1e2;stroke:none;font-size:13px">${t}</text>`});
+o+=`<text x="260" y="326" text-anchor="middle">Дома</text>`;
+$('orbits').innerHTML=o;}
+
+/* ---------- форматы ---------- */
+const formats=[
+ ['book','Лекции и эфиры','Психологи, семейные терапевты, сексологи — онлайн и вживую.'],
+ ['breath','Практики','Телесные, дыхательные, медитации на открытость сердца и доверие.'],
+ ['flame','Тантра и осознанная близость','Бережные практики чувственности и контакта для пар. В одежде, с сертифицированными ведущими.',1],
+ ['rings','Парные практики','Языки любви, «36 вопросов», практики благодарности и взгляда глаза в глаза.'],
+ ['dice','Игры','Трансформационные и ролевые игры о близости, настольные игры для пар, квесты.'],
+ ['note','Вечеринки','Вечера медленных танцев, балы, тематические вечеринки, вечера знакомств.',1],
+ ['male','Мужские группы','Истинная мужская роль: опора, ответственность, сила и нежность.'],
+ ['female','Женские группы','Женственность, принятие, сила мягкости, умение вдохновлять и доверять.'],
+ ['circle','Круги','Малые группы 8–12 человек с ведущим. Свои люди, с которыми можно быть собой.'],
+ ['tent','Ретриты и кэмпы','Выезды на природу и к морю: для пар, для одиноких, для всей семьи.',1],
+ ['family','Семейные дни','События для детей и вместе с детьми, семейные традиции и праздники.'],
+ ['talk','Консультации','Личная работа с психологом, сексологом или семейным терапевтом.']];
+$('formats').innerHTML=formats.map(([i,t,d,h])=>`<div class="fmt${h?' hot':''}">${ico(i)}<div><b>${t}</b><span>${d}</span></div></div>`).join('');
+
+/* ---------- темы ---------- */
+const topics=[
+ ['heart','Встреча',['Как узнать «своего» человека','Готовность к любви: страхи и старые сценарии','Самоценность без одиночества','Знакомства после 40 и после 60','Первое свидание: быть собой']],
+ ['rings','Пара',['Пять языков любви на практике','Конфликты, которые сближают','Страсть в долгих отношениях','Деньги в паре без обид','Доверие и верность: на чём они держатся']],
+ ['male','Мужское и женское',['Истинная мужская роль в паре','Женская сила и мягкость','Как мужчине и женщине понимать друг друга','Наследие родителей: что мы несём в свою пару','Ревность, контроль и свобода']],
+ ['flame','Тело и чувственность',['Осознанная близость и тантра для пар','Телесность и доверие','Сексуальность в браке: как сохранить огонь','Дыхание, танец и контакт','Гормоны и чувства: что говорит наука']],
+ ['family','Семья и дети',['Родительство вдвоём: команда, а не соперники','Семейные традиции и ритуалы','Отношения с родителями партнёра','Вторая семья и общие дети','Как говорить с детьми о любви']],
+ ['talk','Кризис и возвращение',['Как пережить кризис и не потерять друг друга','Измена: можно ли простить и начать заново','Выгорание в отношениях','Разговор, который всё меняет','Когда нужна помощь специалиста']]];
+$('topiclist').innerHTML=topics.map(([i,t,l])=>`<div class="topic"><h3>${ico(i)}${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- Со-Бытия ---------- */
+const evs=[
+ ['14','января','Вечер знакомств «Разговоры о главном»','Москва · для тех, кто один, 35–50','Знакомства'],
+ ['17','января','Тантра для пар: осознанная близость','Санкт-Петербург · для пар','Практика'],
+ ['22','января','Открытый эфир «Как пережить кризис и не потерять друг друга»','Онлайн · для всех, бесплатно','Эфир'],
+ ['24','января','Вечер медленных танцев','Дубай · для одиноких и пар','Вечеринка'],
+ ['28','января','Мужская группа «Опора»','Москва · для мужчин','Мужской круг'],
+ ['1','февраля','Семейный день: мастерская для родителей и детей','Москва · с детьми','Семья'],
+ ['13–15','февраля','Кэмп выходного дня «Двойная звезда»','Ленинградская область · для пар','Выезд']];
+$('evlist').innerHTML=evs.map(e=>`<div class="ev"><div class="date">${e[0]}<small>${e[1]}</small></div><div><b>${e[2]}</b><div style="color:var(--soft);font-size:15px">${e[3]}</div></div><span class="tag">${e[4]}</span></div>`).join('');
+
+/* ---------- тарифы ---------- */
+const L=['Онлайн: лекции, курсы, закрытые эфиры, сообщество','Знакомства по проверенным анкетам и вечера знакомств','Со-Бытия: до 2 практик, игр, вечеринок или групп в месяц, круги','Выезд или кэмп выходного дня раз в год, −30% на ретриты'];
+const tiers={one:[['Звезда',990,[1,0,0,0]],['Притяжение',1990,[1,1,0,0]],['Орбита',4900,[1,1,1,0],1],['Галактика',9900,[1,1,1,1]]],
+ pair:[['Двойная звезда',1490,[1,0,0,0]],['Двойная орбита',7400,[1,0,1,0],1],['Двойная галактика',14900,[1,0,1,1]]]};
+const KID={one:3000,pair:4000};
+let mode='one';
+const fmt=v=>v.toLocaleString('ru-RU').replace(/ /g,' ');
+const kids=$('kids');
+const render=()=>{
+  const k=kids.checked;
+  $('cards').innerHTML=tiers[mode].map(([n,p,f,top])=>{
+    const canKids=f[2]===1,add=k&&canKids?KID[mode]:0,m=p+add,yr=m*10;
+    const name=add&&f[3]?(mode==='one'?'Семейная галактика':'Семейная галактика для пары'):n;
+    const items=L.map((t,i)=>mode==='pair'&&i===1?'':`<li class="${f[i]?'':'off'}"><span>${f[i]?'✓':'·'}</span><span>${t}</span></li>`).join('')
+      +(k?`<li class="${canKids?'':'off'}"><span>${canKids?'✓':'·'}</span><span>${canKids?'Семейные события и кэмп с детьми':'Опция «С детьми» — от уровня Орбита'}</span></li>`:'');
+    return `<div class="card${top?' top':''}"><h3>${name}</h3><div class="sum">${fmt(m)} ₽ <small>в месяц</small></div><div class="year">или ${fmt(yr)} ₽ за год</div><ul>${items}</ul><a class="btn ${top?'primary':'ghost'}" href="#form">Выбрать</a></div>`}).join('');
+};
+const bOne=$('b-one'),bPair=$('b-pair');
+const setMode=m=>{mode=m;bOne.setAttribute('aria-pressed',m==='one');bPair.setAttribute('aria-pressed',m==='pair');render()};
+bOne.addEventListener('click',()=>setMode('one'));bPair.addEventListener('click',()=>setMode('pair'));
+kids.addEventListener('change',render);
+render();
+
+/* ---------- форма ---------- */
+const ok=$('ok');
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const name=$('f-name').value.trim(),mail=$('f-mail').value.trim();
+  ok.style.display='block';
+  if(!name||!/^\S+@\S+\.\S+$/.test(mail)){ok.textContent='Пожалуйста, укажите имя и почту.';return}
+  ok.textContent=`${name}, спасибо! Это прототип сайта — заявка пока никуда не отправляется. На рабочем сайте здесь придёт приглашение на первое Со-Бытие.`;
+});
+/* ---------- анкета ---------- */
+// Адрес приёмника ответов (Google Apps Script). Пока пусто — ответы не отправляются.
+const FEEDBACK_URL='';
+const fb=$('fb'),fbok=$('fbok');
+fb.addEventListener('submit',async e=>{e.preventDefault();
+  const d=new FormData(fb),data={page:location.href};
+  for(const [k,v] of d){data[k]=data[k]?data[k]+'; '+v:v}
+  fbok.style.display='block';
+  if(Object.keys(data).length<3){fbok.textContent='Ответьте, пожалуйста, хотя бы на пару вопросов.';return}
+  if(!FEEDBACK_URL){fbok.textContent='Спасибо! Приём ответов включится в ближайшее время.';return}
+  const b=fb.querySelector('button');b.disabled=true;fbok.textContent='Отправляем…';
+  try{await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    fb.querySelectorAll('fieldset,button').forEach(x=>x.hidden=true);
+    fbok.textContent='Спасибо! Ваши ответы получены. Вы помогаете Вселенной родиться ♥';
+  }catch(err){b.disabled=false;fbok.textContent='Не получилось отправить — проверьте интернет и попробуйте ещё раз.'}
+});
+}
+</script>
+</body>
+</html>
