@@ -500,3 +500,4 @@ nav{gap:14px}.links{gap:11px;font-size:13.5px}
 
 .fphoto img{object-position:50% 20%}.fphoto{box-shadow:0 24px 60px #30282440,0 0 0 1px #c5a47e}
 .ex .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.fquote{font:italic 500 clamp(24px,2.4vw,30px)/1.35 "Cormorant Garamond",serif!important;color:#542638;border-left:2px solid #c5a47e;padding:4px 0 4px 22px;margin:22px 0 6px}
